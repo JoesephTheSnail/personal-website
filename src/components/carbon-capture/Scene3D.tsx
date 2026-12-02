@@ -4772,8 +4772,11 @@ function FactsCard({
             : 'cc-facts-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both, cc-guide-ping 1.3s ease-out 0.3s 1 both',
         }}
       >
-        {/* accent edge as a background, not a border: forced dark mode dims coloured borders */}
-        <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, borderRadius: '10px 0 0 10px', background: accent }} />
+        {/* accent edge as a background, not a border: forced dark mode dims coloured borders.
+            It's drawn 20px wide and clipped to 3px because a 3px box can't hold a 10px corner
+            (CSS shrinks the radius, and the ends poke out past the card). The -1px covers the
+            card's top and bottom borders so both curves start at the same outer edge. */}
+        <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: -1, bottom: -1, width: 20, borderRadius: '10px 0 0 10px', clipPath: 'inset(0 17px 0 0)', background: accent }} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
           <span
             style={{
