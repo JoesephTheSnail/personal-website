@@ -1135,6 +1135,8 @@ function Label({
   const matDotDark = useRef<THREE.MeshBasicMaterial>(null);
   const matDotFill = useRef<THREE.MeshBasicMaterial>(null);
   const leaderDraw = useRef(0); // 0..1: how much of the line is drawn
+  const lastActive = useRef(0);
+  const leaving = useRef(false); // this label's stop is fading out
   const leaderS = useRef(new THREE.Vector3()); // last label-end of the line
   const leaderA = useRef(new THREE.Vector3()); // last part-end of the line
   const baseColor = useMemo(() => new THREE.Color(color), [color]);
@@ -1152,7 +1154,11 @@ function Label({
     const group = groupRef.current;
     if (!group) return;
     group.visible = active > activeThreshold;
+    if (active !== lastActive.current) leaving.current = active < lastActive.current;
+    lastActive.current = active;
     if (!group.visible) {
+      // so the line draws itself in again on the next visit, not just the first
+      leaderDraw.current = 0;
       labelSlots.delete(slot);
       // the leader arrow lives outside the label's own group, so hiding the
       // label doesn't hide it — without this it stayed on screen from an earlier stop
@@ -1245,7 +1251,9 @@ function Label({
     const arrowGroup = arrowGroupRef.current;
     if (arrowGroup) {
       let show = false;
-      if (anchor && visAmt.current > 0.02) {
+      // retract as soon as the stop starts fading, so a quick Back and Forward
+      // (where the label never fully hides) still redraws the line
+      if (anchor && visAmt.current > 0.02 && !leaving.current) {
         const [ax, ay, az] = anchor(active);
         arrowA.set(IN(ax), IN(ay), IN(az));
         arrowRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
@@ -4538,7 +4546,7 @@ const PART_FACTS: Record<string, PartFacts> = {
   exhaustFeed: {
     label: 'Exhaust inlet',
     accent: '#e2883f',
-    blurb: "Some of the exhaust gets ducted off the stack into the module, and cooled down before it touches the amine.",
+    blurb: "A flap ducts some of the exhaust off the stack into the module when the truck is cruising steadily, and it's cooled down before it touches the amine. Otherwise it goes straight out.",
   },
   module: {
     label: 'Capture module',

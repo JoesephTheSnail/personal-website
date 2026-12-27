@@ -328,6 +328,13 @@ em, i, cite, dfn, var, address, blockquote { font-style: normal; }
   margin: 2rem 0 0.75rem;
 }
 .prose ol { list-style: decimal; padding-left: 1.25rem; margin-bottom: 1rem; color: var(--fg-muted); }
+/* small tables and a fold-away source list in write-ups */
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.875rem; line-height: 1.5; color: var(--fg-muted); }
+.prose th { text-align: left; font-weight: 600; color: var(--fg); }
+.prose th, .prose td { padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--border-med); vertical-align: top; overflow-wrap: break-word; }
+.prose details { margin: 1.25rem 0; }
+.prose summary { cursor: pointer; color: var(--fg); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.75rem; }
+.prose details a { overflow-wrap: anywhere; }
 /* Tailwind's preflight zeroes <hr> margin, which left the rule sitting
    flush against whatever followed it (16px above from the preceding
    paragraph's own margin, 0px below) — this makes it symmetric. */
