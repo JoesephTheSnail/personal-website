@@ -8,6 +8,8 @@ import { FaBars, FaTimes } from 'react-icons/fa';
 import { playPop, playTick } from '@/lib/sound';
 import { useAccessibilityPrefs } from '@/lib/useAccessibilityPrefs';
 import { NAV_ITEMS, isNavActive } from '@/lib/navItems';
+import { LINKS } from '@/lib/links';
+import NewPostDot from './NewPostDot';
 
 interface Props { onContactClick: () => void; }
 
@@ -127,6 +129,7 @@ export default function MobileNav({ onContactClick }: Props) {
                 </span>
                 {item.label}
                 {item.external && <span aria-hidden="true" className="text-[0.6em]">↗</span>}
+                {item.href === LINKS.substack && <NewPostDot />}
               </Link>
             </li>
           );

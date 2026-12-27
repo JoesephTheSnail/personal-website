@@ -281,12 +281,41 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Hide native cursor on mouse devices so custom cursor shows cleanly —
-   everywhere except inside .native-cursor (below) */
+/* ── Cursor ──
+   The pointer is a real CSS cursor, so the operating system draws it: it is there
+   from the first paint and never waits for JavaScript. CustomCursor.tsx only adds
+   the trailing dots. Opt out with .native-cursor. Colours mirror --fg and --accent
+   (a cursor image cannot read CSS variables). */
 @media (pointer: fine) {
   *:not(.native-cursor, .native-cursor *),
   *:not(.native-cursor, .native-cursor *)::before,
-  *:not(.native-cursor, .native-cursor *)::after { cursor: none !important; }
+  *:not(.native-cursor, .native-cursor *)::after {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 16 16, default !important;
+    cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 1x, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 2x) 16 16, default !important;
+  }
+  *:not(.native-cursor, .native-cursor *):active {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%280.8%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 16 16, default !important;
+    cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%280.8%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 1x, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%280.8%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 2x) 16 16, default !important;
+  }
+  :is(p, li, h1, h2, h3, h4, h5, h6, dt, dd, blockquote, figcaption, pre):not(.native-cursor, .native-cursor *),
+  :is(p, li, h1, h2, h3, h4, h5, h6, dt, dd, blockquote, figcaption, pre) *:not(.native-cursor, .native-cursor *) {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M-3.5%2C-9%20L3.5%2C-9%20L3.5%2C-7.2%20L.9%2C-7.2%20L.9%2C7.2%20L3.5%2C7.2%20L3.5%2C9%20L-3.5%2C9%20L-3.5%2C7.2%20L-.9%2C7.2%20L-.9%2C-7.2%20L-3.5%2C-7.2Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%270.85%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 16 16, text !important;
+    cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M-3.5%2C-9%20L3.5%2C-9%20L3.5%2C-7.2%20L.9%2C-7.2%20L.9%2C7.2%20L3.5%2C7.2%20L3.5%2C9%20L-3.5%2C9%20L-3.5%2C7.2%20L-.9%2C7.2%20L-.9%2C-7.2%20L-3.5%2C-7.2Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%270.85%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 1x, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M-3.5%2C-9%20L3.5%2C-9%20L3.5%2C-7.2%20L.9%2C-7.2%20L.9%2C7.2%20L3.5%2C7.2%20L3.5%2C9%20L-3.5%2C9%20L-3.5%2C7.2%20L-.9%2C7.2%20L-.9%2C-7.2%20L-3.5%2C-7.2Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%270.85%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 2x) 16 16, text !important;
+  }
+  :is(a, button, [role="button"], select, label):not(.native-cursor, .native-cursor *),
+  :is(a, button, [role="button"], select, label) *:not(.native-cursor, .native-cursor *) {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%281.12%29%27%20fill%3D%27%235BA3C2%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 16 16, pointer !important;
+    cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%281.12%29%27%20fill%3D%27%235BA3C2%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 1x, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%281.12%29%27%20fill%3D%27%235BA3C2%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 2x) 16 16, pointer !important;
+  }
+  :is(a, button, [role="button"], select, label):not(.native-cursor, .native-cursor *):active,
+  :is(a, button, [role="button"], select, label):active *:not(.native-cursor, .native-cursor *) {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%280.9%29%27%20fill%3D%27%235BA3C2%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 16 16, pointer !important;
+    cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%280.9%29%27%20fill%3D%27%235BA3C2%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 1x, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M6%2C0%20C6%2C0%20.5%2C-3%20.5%2C-3%20C.5%2C-3%20-6%2C-6%20-6%2C-6%20C-6%2C-6%20-6%2C6%20-6%2C6%20C-6%2C6%206%2C0%206%2C0Z%27%20transform%3D%27scale%280.9%29%27%20fill%3D%27%235BA3C2%27%20fill-opacity%3D%271.0%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 2x) 16 16, pointer !important;
+  }
+  :is(textarea, [contenteditable="true"], [contenteditable=""], input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"], [type="color"], [type="image"])):not(.native-cursor, .native-cursor *) {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M-3.5%2C-9%20L3.5%2C-9%20L3.5%2C-7.2%20L.9%2C-7.2%20L.9%2C7.2%20L3.5%2C7.2%20L3.5%2C9%20L-3.5%2C9%20L-3.5%2C7.2%20L-.9%2C7.2%20L-.9%2C-7.2%20L-3.5%2C-7.2Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%270.85%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 16 16, text !important;
+    cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M-3.5%2C-9%20L3.5%2C-9%20L3.5%2C-7.2%20L.9%2C-7.2%20L.9%2C7.2%20L3.5%2C7.2%20L3.5%2C9%20L-3.5%2C9%20L-3.5%2C7.2%20L-.9%2C7.2%20L-.9%2C-7.2%20L-3.5%2C-7.2Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%270.85%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 1x, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%27-16%20-16%2032%2032%27%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%271.5%27%20flood-color%3D%27%23000%27%20flood-opacity%3D%27.9%27%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M-3.5%2C-9%20L3.5%2C-9%20L3.5%2C-7.2%20L.9%2C-7.2%20L.9%2C7.2%20L3.5%2C7.2%20L3.5%2C9%20L-3.5%2C9%20L-3.5%2C7.2%20L-.9%2C7.2%20L-.9%2C-7.2%20L-3.5%2C-7.2Z%27%20transform%3D%27scale%281.0%29%27%20fill%3D%27%23EEE9DF%27%20fill-opacity%3D%270.85%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E") 2x) 16 16, text !important;
+  }
 }
 
 /* Full-bleed 3D previews opt out of the custom cursor (CustomCursor.tsx) and
@@ -399,7 +428,7 @@ html.reduce-motion [data-cc-anim] { animation: none !important; }
   position: relative;
   display: inline-flex;
   align-items: stretch;
-  margin: 12px 0 22px;
+  margin: 3px 0 22px;
   text-decoration: none;
   filter: drop-shadow(0 8px 22px rgba(255, 178, 0, 0.3));
   transition: transform 0.35s var(--ease-out), filter 0.35s ease;
@@ -715,7 +744,7 @@ html.reduce-motion .menu-toggle { transform: none !important; }
 .star-cta {
   --sc-hi: #8CC9E1; --sc-mid: #5BA3C2; --sc-lo: #4A91B1; --sc-edge: rgba(18, 74, 98, 0.34);
   --sc-ink: #0E1C22; --sc-dark: #1E2629; --sc-dark2: #2B3539; --sc-bone: #F4EFE3; --sc-bone2: #E3DCCB;
-  position: relative; display: inline-flex; align-items: center; margin: 26px 0 28px; text-decoration: none;
+  position: relative; display: inline-flex; align-items: center; margin: 0 0 28px; text-decoration: none;
   color: var(--sc-ink); font-size: 15px; font-weight: 700; letter-spacing: 0.005em; white-space: nowrap;
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0));
   transition: filter 0.4s ease; -webkit-tap-highlight-color: transparent; outline-offset: 8px;
@@ -735,7 +764,7 @@ html.reduce-motion .menu-toggle { transform: none !important; }
 /* ── Pre-Sleep: a bed seen from the side ──
    One pillow at the head of a navy face (the duvet, with the label on it).
    On hover the pillow settles and the z's float up. */
-.sc-sleep { margin: 40px 8px 20px 8px;
+.sc-sleep { margin: 17px 8px 8px 8px;
   --sc-hi: #36549A; --sc-mid: #263F7B; --sc-lo: #1A2E5E; --sc-edge: rgba(5, 12, 38, 0.55); --sc-ink: #F6F1E6; --sc-glow: rgba(74, 112, 205, 0.24);
   --b: #C2A055; }
 .sc-sleep .sx-label { text-shadow: 0 1px 0 rgba(5, 12, 38, 0.5); }
@@ -761,7 +790,7 @@ html.reduce-motion .menu-toggle { transform: none !important; }
    mood: weather, and storm clouds clearing, which is also the classic CBT picture for reframing
    a thought. At rest the cloud is slate with rain falling from it; on hover it lightens, the rain
    stops and the sun rises with its rays. */
-.sc-mind { margin: 58px 6px 34px 6px;
+.sc-mind { margin: 34px 6px 30px 6px;
   --sc-glow: rgba(255, 205, 120, 0.3); --cloud: #52607F; --cloud-shade: rgba(14, 22, 48, 0.4); --sun: #F6B25A; --sun-hi: #FFD487; }
 .sc-mind .sx-face { padding: 16px 30px 17px; border-radius: 16px; z-index: 2; background: var(--cloud); box-shadow: inset 0 -4px 0 var(--cloud-shade);
   transition: background-color 0.9s ease, box-shadow 0.9s ease; }
@@ -792,7 +821,7 @@ html.reduce-motion .menu-toggle { transform: none !important; }
 @media (hover: hover) and (pointer: fine) { .sc-mind:hover .sx-rain { opacity: 0; transform: translateY(8px); } }
 
 /* ── InsuSense: a clinical white pen with a crimson insulin window ── */
-.sc-insu { margin-left: 56px; margin-right: 42px;
+.sc-insu { margin-left: 56px; margin-right: 42px; margin-bottom: 8px;
   --sc-hi: #FFFFFF; --sc-mid: #F1F3F4; --sc-lo: #D3D9DC; --sc-edge: rgba(60, 72, 78, 0.28); --sc-ink: #181E21; --sc-glow: rgba(235, 242, 246, 0.16); --sc-red: #D8312F; }
 .sc-insu .sx-face { padding: 15px 22px 20px; border-left: 7px solid var(--sc-dark2); border-right: 7px solid var(--sc-dark2); border-radius: 5px;
   box-shadow: inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 0 var(--sc-edge); }
@@ -816,7 +845,7 @@ html.reduce-motion .menu-toggle { transform: none !important; }
 @keyframes sx-drip { 0%, 35% { opacity: 0; transform: translateY(0) scale(0.4); } 50% { opacity: 1; transform: translateY(1px) scale(1); } 100% { opacity: 0; transform: translateY(26px) scale(1); } }
 
 /* ── AnyWear: a champagne-gold garment tag on a string ── */
-.sc-wear { margin-top: 40px; margin-left: 6px; margin-right: 6px;
+.sc-wear { margin-top: 36px; margin-bottom: 8px; margin-left: 6px; margin-right: 6px;
   --sc-hi: #F2E1B0; --sc-mid: #DBBF7A; --sc-lo: #B8954A; --sc-edge: rgba(96, 68, 12, 0.42); --sc-ink: #241A0A; --sc-glow: rgba(222, 190, 112, 0.24); --sc-wine: #8A1F33; }
 .sc-wear .sx-peg { position: absolute; left: 0; top: -36px; width: 40px; height: 30px; fill: var(--sc-bone); pointer-events: none; }
 .sc-wear .sx-hang { position: relative; display: inline-flex; transform-origin: 16px -31px; }
@@ -837,7 +866,7 @@ html.reduce-motion .menu-toggle { transform: none !important; }
 @keyframes sx-sheen { 0% { opacity: 1; background-position: 100% 0; } 100% { opacity: 1; background-position: 0% 0; } }
 
 /* ── Mindset Matters: your newsletter's own look, black with lime yellow (its Substack theme), no glow ── */
-.sc-mail { margin-top: 36px; margin-left: 4px; margin-right: 4px;
+.sc-mail { margin-top: 17px; margin-bottom: 8px; margin-left: 4px; margin-right: 4px;
   --sc-hi: #F8FF8C; --sc-mid: #F4FF69; --sc-lo: #D7E34A; --sc-edge: rgba(0,0,0,.5); --sc-ink: #F4FF69; --sc-glow: rgba(244, 255, 105, 0.16); }
 .sc-mail .sx-face { padding: 26px 30px 15px 24px; border-radius: 4px;
   background: linear-gradient(180deg, #1B1B1B 0%, #101010 55%, #080808 100%);
@@ -987,3 +1016,40 @@ html.reduce-motion .copy-callout .is-on, html.reduce-motion .copy-shake { animat
 .book-lift:focus-visible img { transform: translateY(-8px); box-shadow: 8px 10px 0 var(--border-med); }
 @media (prefers-reduced-motion: reduce) { .book-lift img { transition: none; } }
 html.reduce-motion .book-lift img { transition: none; }
+
+/* ── Winter snow (Snow.tsx) ── */
+.snow { position: fixed; inset: 0; z-index: 45; overflow: hidden; pointer-events: none; contain: strict; }
+.snow i { position: absolute; top: -8px; border-radius: 50%; background: var(--fg); animation: snow-fall linear infinite; }
+@keyframes snow-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--drift), calc(100vh + 16px), 0); } }
+@media (max-width: 767px) { .snow i:nth-child(n + 21) { display: none; } }
+@media (prefers-reduced-motion: reduce), print { .snow { display: none; } }
+html.reduce-motion .snow { display: none; }
+
+/* ── Snow that settles on the home page rule (see SnowPile) ── */
+.snow-pile { position: absolute; left: 0; bottom: calc(100% + 2px); width: 100%; height: 28px; pointer-events: none; }
+.snow-throw { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 46; }
+@media (prefers-reduced-motion: reduce) { .snow-pile, .snow-throw { display: none; } }
+html.reduce-motion .snow-pile, html.reduce-motion .snow-throw { display: none; }
+@media print { .snow-pile, .snow-throw { display: none; } }
+
+/* ── Project pages ease in: each block fades up, a beat apart ── */
+@keyframes project-in { from { opacity: 0; transform: translateY(10px); } }
+.project-enter > * > * { animation: project-in 0.9s cubic-bezier(0.25, 0.6, 0.3, 1) backwards; }
+.project-enter > * > :nth-child(3) { animation-delay: 0.08s; }
+.project-enter > * > :nth-child(4) { animation-delay: 0.16s; }
+.project-enter > * > :nth-child(n + 5) { animation-delay: 0.24s; }
+
+/* ── "New publication" notification (see NewPostBanner) ── */
+.new-post {
+  position: fixed; z-index: 60; top: 4.75rem; right: 1rem; left: 1rem;
+  padding: 0.875rem 3rem 0.875rem 1rem; background: var(--bg); border: 1px solid var(--border-med);
+  opacity: 0; transform: translateY(-8px); visibility: hidden;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.6, 0.3, 1), visibility 0s linear 0.7s;
+}
+.new-post[data-open] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+@media (min-width: 1024px) { .new-post { top: 1.5rem; right: 1.5rem; left: auto; width: 22rem; } }
+
+@media (prefers-reduced-motion: reduce) { .project-enter > * > * { animation: none; } .new-post { transition: none; transform: none; } }
+html.reduce-motion .project-enter > * > * { animation: none; }
+html.reduce-motion .new-post { transition: none; transform: none; }
+@media print { .new-post { display: none; } }

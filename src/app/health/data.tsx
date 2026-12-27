@@ -89,6 +89,6 @@ export const SECTIONS: HealthSection[] = [
   {
     id: 'mental-health',
     title: 'Mental health',
-    body: [<>I journal every day, sometimes several times a day, to ground my thoughts. It actually helps a lot.</>],
+    body: [<>I journal every day, sometimes several times a day, to ground my thoughts, and it actually helps a lot.</>],
   },
 ];
