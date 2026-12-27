@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { isNewPost, latestPost, latestPostDate, NEW_FOR_MS, postedLabel } from './newsletter';
+import { isNewPost, latestPost, NEW_FOR_MS, postedLabel } from './newsletter';
 
 const feed = `<rss><channel><pubDate>Sun, 27 Dec 2026 18:31:19 GMT</pubDate>
 <item><pubDate>Mon, 07 Sep 2026 21:30:51 GMT</pubDate></item>
 <item><pubDate>Sun, 01 Nov 2026 15:04:10 GMT</pubDate></item></channel></rss>`;
 
-describe('latestPostDate', () => {
+describe('latestPost dates', () => {
   it('takes the newest item and ignores the channel date', () => {
-    expect(latestPostDate(feed)).toBe(Date.parse('2026-11-01T15:04:10Z'));
+    expect(latestPost(feed)?.publishedAt).toBe(Date.parse('2026-11-01T15:04:10Z'));
   });
   it('is null for anything that is not a feed with posts', () => {
-    expect(latestPostDate('<html>Just a moment...</html>')).toBeNull();
-    expect(latestPostDate('<item><pubDate>soon</pubDate></item>')).toBeNull();
+    expect(latestPost('<html>Just a moment...</html>')).toBeNull();
+    expect(latestPost('<item><pubDate>soon</pubDate></item>')).toBeNull();
   });
 });
 

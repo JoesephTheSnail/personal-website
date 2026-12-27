@@ -35,8 +35,6 @@ export function latestPost(xml: string): Post | null {
   return latest;
 }
 
-export const latestPostDate = (xml: string): number | null => latestPost(xml)?.publishedAt ?? null;
-
 /** Whole calendar days between a post and now, by the visitor's own clock. */
 export function daysSince(publishedAt: number, now: number): number {
   const midnight = (ms: number) => new Date(ms).setHours(0, 0, 0, 0);
