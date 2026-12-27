@@ -37,7 +37,7 @@ const IBEAM_PATH = 'M-3.5,-9 L3.5,-9 L3.5,-7.2 L0.9,-7.2 L0.9,7.2 L3.5,7.2 L3.5,
 // pointer (triangle) treatment. `input`/`textarea` are deliberately absent:
 // they're where you type, so they fall through to the text-caret check
 // below instead of being treated as a button.
-const POINTER_SELECTOR = 'a, button, [role="button"], select, label';
+const POINTER_SELECTOR = 'a, button, [role="button"], select, label, summary';
 const EDITABLE_SELECTOR =
   'textarea, [contenteditable="true"], [contenteditable=""], ' +
   'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button])' +

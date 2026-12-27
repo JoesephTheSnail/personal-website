@@ -333,7 +333,22 @@ em, i, cite, dfn, var, address, blockquote { font-style: normal; }
 .prose th { text-align: left; font-weight: 600; color: var(--fg); }
 .prose th, .prose td { padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--border-med); vertical-align: top; overflow-wrap: break-word; }
 .prose details { margin: 1.25rem 0; }
-.prose summary { cursor: pointer; color: var(--fg); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.75rem; }
+.prose summary { cursor: pointer; color: var(--fg); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.75rem; list-style: none; }
+.prose summary::-webkit-details-marker { display: none; }
+/* own triangle in place of the native marker, which can't be animated */
+.prose summary::before {
+  content: '';
+  display: inline-block;
+  margin-right: 0.6rem;
+  border-block: 0.3em solid transparent;
+  border-left: 0.5em solid currentColor;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.prose details[open] > summary::before { transform: rotate(90deg); }
+.prose summary:hover::before,
+.prose summary:focus-visible::before { color: var(--accent); transform: scale(1.45); }
+.prose details[open] > summary:hover::before,
+.prose details[open] > summary:focus-visible::before { transform: rotate(90deg) scale(1.45); }
 .prose details a { overflow-wrap: anywhere; }
 /* Tailwind's preflight zeroes <hr> margin, which left the rule sitting
    flush against whatever followed it (16px above from the preceding

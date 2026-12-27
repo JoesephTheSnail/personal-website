@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, type RefObject, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, MutableRefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { Billboard, OrbitControls, PerformanceMonitor, RoundedBox, SoftShadows, Text } from '@react-three/drei';
+import { FadeCompositor, type FadeLayer } from './fadeCompositor';
 import * as THREE from 'three';
 import {
   toUnits,
@@ -312,124 +313,62 @@ function Wheel({ x, z }: { x: number; z: number }) {
   );
 }
 
-/** Fades everything under the returned group ref toward `opacityRef.current`
- *  every frame, by walking its actual mesh tree rather than threading an
- *  opacity prop through every individual material. Shared by the truck body
- *  and the mounting rail — each gets its own opacityRef, so one can go
- *  fully invisible while the other just dims.
- *
- *  `tintRef` is a second, optional multiplier applied only to meshes tagged
- *  `userData.fadeTint = true` — used for the cab shell's own per-step "see
- *  through" amount, which is independent of whether the truck as a whole is
- *  shown or hidden. depthWrite is deliberately keyed to `opacityRef` alone,
- *  not the tint: letting it drop below the 0.9 threshold whenever the cab
- *  goes translucent broke depth sorting against everything else parked
- *  inside/behind it (wheels, frame rails, mirrors), which popped in and out
- *  depending on camera angle — keeping depthWrite tied only to the
- *  truck-level fade keeps that occlusion correct regardless of the tint. */
-function useFadeGroup(
-  opacityRef: MutableRefObject<number>,
-  tintRef?: MutableRefObject<number>,
-  trailerRef?: MutableRefObject<number>,
-) {
+/** Dims a group by material opacity, for the mounting rail, which rests
+ *  part-faded. Whole parts that appear and disappear go through
+ *  FadeCompositor instead. depthWrite is left alone: switching it at some
+ *  opacity is a visible jump. */
+function useDimGroup(opacityRef: MutableRefObject<number>) {
   const groupRef = useRef<THREE.Group>(null);
-  const lastOpacity = useRef<number | null>(null);
-  const lastTint = useRef<number | null>(null);
-  const lastTrailer = useRef<number | null>(null);
-  // each mesh's own declared castShadow, captured once. Kept here rather than
-  // on mesh.userData because R3F replaces userData wholesale whenever a
-  // parent re-renders with a fresh userData object.
-  const baseCastShadow = useRef(new WeakMap<THREE.Object3D, boolean>());
-
   useFrame(() => {
-    const group = groupRef.current;
-    if (!group) return;
     const opacity = opacityRef.current;
-    const tint = tintRef ? tintRef.current : 1;
-    const trailer = trailerRef ? trailerRef.current : 1;
-    // walking the whole mesh tree is only worth doing when a value has
-    // actually moved — skipping it once steady (or during a run of rapid
-    // step changes that keep landing on the same values before these refs
-    // even update again) is one less full-tree traversal competing for
-    // frame time against everything else animating at once
-    const opacitySteady = lastOpacity.current !== null && Math.abs(lastOpacity.current - opacity) < 0.001;
-    const tintSteady = lastTint.current !== null && Math.abs(lastTint.current - tint) < 0.001;
-    const trailerSteady = lastTrailer.current !== null && Math.abs(lastTrailer.current - trailer) < 0.001;
-    if (opacitySteady && tintSteady && trailerSteady) return;
-    lastOpacity.current = opacity;
-    lastTint.current = tint;
-    lastTrailer.current = trailer;
-    const visible = opacity > 0.004;
-    group.visible = visible;
-    if (!visible) return;
-    group.traverse((obj) => {
+    groupRef.current?.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
-      // anything under a group flagged `fadeTrailer` also fades with the trailer
-      let isTrailer = false;
-      for (let n: THREE.Object3D | null = mesh; n && n !== group; n = n.parent) {
-        if (n.userData.fadeTrailer) {
-          isTrailer = true;
-          break;
-        }
-      }
-      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      const tinted = mesh.userData.fadeTint === true;
-      // the cab panels (hood/cabin/visor) are the only meshes this ever
-      // tints below 1 (module-exterior is the one step that does) — every
-      // other step leaves tint at 1, so depthWrite/renderOrder below fall
-      // straight back to their old opacity-only behavior there, unchanged.
-      const effectiveOpacity = (tinted ? opacity * tint : opacity) * (isTrailer ? trailer : 1);
-      materials.forEach((mat) => {
-        const m = mat as THREE.MeshStandardMaterial;
-        if (!m) return;
-        // capture each material's own starting opacity once — the
-        // windshield and door windows are already semi-transparent glass,
-        // and scaling THAT down by the fade (rather than overwriting it
-        // with the fade value) keeps them reading as glass instead of
-        // flashing fully solid at opacity 1
-        if (m.userData.baseOpacity === undefined) {
-          m.userData.baseOpacity = m.opacity;
-          m.userData.baseTransparent = m.transparent;
-        }
-        m.opacity = m.userData.baseOpacity * effectiveOpacity;
-        // Only blend while something is actually see-through. Forcing every
-        // material into the transparent pass at full opacity drew ~90 truck
-        // meshes back-to-front (no early depth rejection, maximum overdraw)
-        // under the soft-shadow shader, which costs real frame time on
-        // iPad/phone GPUs.
-        setBlend(m, m.userData.baseTransparent || m.opacity < 0.999);
-        // Previously keyed only to the truck-level `opacity` (never the
-        // tint) — on module-exterior the cab panels stay at opacity=1
-        // (fully shown) while tint alone drops them to ~0.82, which kept
-        // depthWrite TRUE on a visually-translucent surface. Four of these
-        // panels (hood/cabin/windshield/visor) overlap each other at their
-        // seams, and three.js's transparent-pass sort is per-object
-        // (bounding-sphere distance), not per-triangle — so at those seams
-        // it can render them in an order where one panel's depth write
-        // fails a LATER panel's depth test at that exact pixel, or where a
-        // translucent panel in front occludes something genuinely behind
-        // it as if it were opaque. Both read as "parts disappearing" when
-        // orbiting. Using the REAL rendered opacity (tint included) to
-        // decide depthWrite, and pushing the tinted panels to a high
-        // renderOrder so they're always drawn last regardless of sort
-        // order, means a translucent cab panel never corrupts anything
-        // else's depth test — worst case two translucent panels
-        // double-blend at a seam, which is a faint, harmless overlap
-        // instead of a hole.
-        m.depthWrite = effectiveOpacity > 0.9;
-      });
-      mesh.renderOrder = tinted && tint < 0.95 ? 50 : 0;
-      // a faded mesh stops casting, but one declared without castShadow
-      // (lights, trim, rims) never starts: every caster is another draw
-      // into the shadow map
-      if (!baseCastShadow.current.has(mesh)) baseCastShadow.current.set(mesh, mesh.castShadow);
-      mesh.castShadow = baseCastShadow.current.get(mesh)! && effectiveOpacity > 0.5;
-      mesh.visible = !isTrailer || trailer > 0.004;
+      const m = mesh.material as THREE.Material;
+      m.opacity = opacity;
+      setBlend(m, opacity < 0.999);
     });
   });
-
   return groupRef;
+}
+
+/** The truck as a fade layer: the body, its trailer, and the see-through cab,
+ *  which is a second set of materials swapped in rather than an opacity. */
+function truckLayers(
+  group: THREE.Group,
+  opacityRef: MutableRefObject<number>,
+  tintRef: MutableRefObject<number>,
+): FadeLayer[] {
+  const trailers: THREE.Object3D[] = [];
+  const cab: { mesh: THREE.Mesh; solid: THREE.Material; glass: THREE.Material }[] = [];
+  group.traverse((obj) => {
+    if (obj.userData.fadeTrailer) trailers.push(obj);
+    const mesh = obj as THREE.Mesh;
+    if (mesh.isMesh && mesh.userData.fadeTint === true) {
+      const solid = mesh.material as THREE.Material;
+      const glass = solid.clone();
+      glass.transparent = true;
+      glass.opacity = solid.opacity * CAB_TINT_SEE_THROUGH;
+      glass.depthWrite = false;
+      cab.push({ mesh, solid, glass });
+    }
+  });
+  return [
+    { amount: () => opacityRef.current, show: (on) => (group.visible = on) },
+    {
+      amount: () => opacityRef.current * trailerFade.current,
+      show: (on) => trailers.forEach((t) => (t.visible = on)),
+    },
+    {
+      amount: () => THREE.MathUtils.clamp((1 - tintRef.current) / (1 - CAB_TINT_SEE_THROUGH), 0, 1),
+      show: (on) =>
+        cab.forEach((c) => {
+          c.mesh.material = on ? c.glass : c.solid;
+          // drawn after everything it can be seen through
+          c.mesh.renderOrder = on ? 50 : 0;
+        }),
+    },
+  ];
 }
 
 /** Puts a material in (or takes it out of) the blended, back-to-front pass.
@@ -447,7 +386,7 @@ function setBlend(m: THREE.Material, blend: boolean) {
 function setShellOpacity(m: THREE.Material, opacity: number) {
   m.opacity = opacity;
   setBlend(m, opacity < 0.999);
-  m.depthWrite = opacity > 0.9;
+  m.depthWrite = opacity >= 0.999;
 }
 
 // ---- exhaust stack ----------------------------------------------------------
@@ -587,15 +526,14 @@ function ExhaustStackParts() {
  *  wherever the exhaust is part of the story (TEG included), hidden on the
  *  close-ups of unrelated equipment. */
 function ExhaustStack({
-  opacityRef,
+  groupRef,
   tegOpenRef,
   onSelectPart,
 }: {
-  opacityRef: MutableRefObject<number>;
+  groupRef: RefObject<THREE.Group | null>;
   tegOpenRef: MutableRefObject<number>;
   onSelectPart: SelectPartFn;
 }) {
-  const groupRef = useFadeGroup(opacityRef);
   const pipesRef = useRef<THREE.Group>(null);
   const hoverAmt = useRef(0);
   useFrame(() => {
@@ -618,12 +556,10 @@ function ExhaustStack({
  *  they're untouched by the fade — only the vehicle itself steps back (or
  *  disappears entirely) once the tour moves past the intro. */
 function TruckContext({
-  opacityRef,
-  cabTintRef,
+  groupRef,
   onBackgroundClick,
 }: {
-  opacityRef: MutableRefObject<number>;
-  cabTintRef: MutableRefObject<number>;
+  groupRef: RefObject<THREE.Group | null>;
   // the truck isn't a selectable part — clicking it acts like clicking
   // empty space (clears the selection)
   onBackgroundClick: () => void;
@@ -634,11 +570,9 @@ function TruckContext({
   const hoodTop = 72;
   const cabinX0 = hoodLen; // where the taller cabin/sleeper volume starts
   const cabColor = '#d94f4f'; // red cab, closer to the reference than the old navy box
-  const groupRef = useFadeGroup(opacityRef, cabTintRef, trailerFade);
   // only the module-exterior step wants to see the exhaust stack/duct through
-  // the cab — overview and the closing full-system shot keep it solid, per
-  // useFadeGroup's own tag mechanism (see its docstring for why depthWrite
-  // stays tied to opacityRef rather than this tint)
+  // the cab — overview and the closing full-system shot keep it solid. Meshes
+  // with this tag get the see-through materials (see truckLayers)
   const cabTintTag = CAB_TINT_TAG;
 
   // The truck body is an occluder for picking. R3F only raycasts objects that
@@ -1962,16 +1896,16 @@ function MountingRail({
   const railTop = panelTop - 1;
   const railBottom = panelBottom + 1;
   const railHeight = 1.2;
-  const groupRef = useFadeGroup(opacityRef);
+  const groupRef = useDimGroup(opacityRef);
   const hoverAmt = useRef(0);
   useFrame(() => {
     // this rail/bracket set used to be the one solid, substantial-looking
     // piece of geometry in the whole scene with no click response at all —
     // easy to mistake for a part that just doesn't work, since everything
-    // else responds. useFadeGroup (above) already walks this same group
+    // else responds. useDimGroup (above) already walks this same group
     // every frame for opacity, but only on an opacity CHANGE, which won't
     // reliably coincide with a hover — so this gets its own pass, over the
-    // same group, touching only emissive (never fought by useFadeGroup,
+    // same group, touching only emissive (never fought by useDimGroup,
     // which never touches emissive itself).
     if (groupRef.current) applyHoverGlow(groupRef.current, 'mountingRail', hoverAmt);
   });
@@ -2215,7 +2149,7 @@ const tankDipTubeGeometry = new THREE.CylinderGeometry(IN(0.3), IN(0.3), IN(TANK
 const tankValveGeometry = new THREE.CylinderGeometry(IN(0.7), IN(0.7), IN(1.6), 14);
 
 /** One pressure vessel: body + dome shell (fades toward glass-like when
- *  openRef is 1, via its own material refs — not the shared useFadeGroup
+ *  openRef is 1, via its own material refs — not a shared group fade
  *  helper, since the fill/dip-tube/valve inside must stay fully opaque
  *  while only the shell itself goes translucent), plus liquid CO2 fill, a
  *  dip tube for liquid draw-off, and a pressure relief valve. Research
@@ -2834,19 +2768,14 @@ const EXHAUST_FEED_RUN = pipeRun([
   [moduleXCenter, EXHAUST_FEED_Y, moduleZ1 + 1],
 ]);
 function ExhaustFeed({
-  visibleRef,
   onSelectPart,
 }: {
-  visibleRef: MutableRefObject<number>;
   onSelectPart: SelectPartFn;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const hoverAmt = useRef(0);
   useFrame(() => {
-    if (groupRef.current) {
-      groupRef.current.visible = visibleRef.current > 0.5;
-      applyHoverGlow(groupRef.current, 'exhaustFeed', hoverAmt);
-    }
+    if (groupRef.current) applyHoverGlow(groupRef.current, 'exhaustFeed', hoverAmt);
   });
 
   // noticeably thicker than the other inter-component tubes (TankFillLine,
@@ -3214,6 +3143,7 @@ function TourController({
   binOpenRef,
   tegOpenRef,
   stackOpacityRef,
+  ductOpacityRef,
   transitioningRef,
   onArrive,
 }: {
@@ -3226,6 +3156,7 @@ function TourController({
   binOpenRef: MutableRefObject<number>;
   tegOpenRef: MutableRefObject<number>;
   stackOpacityRef: MutableRefObject<number>;
+  ductOpacityRef: MutableRefObject<number>;
   transitioningRef: MutableRefObject<boolean>;
   // called once the camera actually reaches `step` — lets the 2D chrome
   // (step label, Guide text) wait for the real arrival instead of swapping
@@ -3269,9 +3200,10 @@ function TourController({
       { ref: tegOpenRef, start: { current: 0 } as MutableRefObject<number>, get: (s) => s.tegOpen },
       { ref: trailerFade, start: { current: 1 } as MutableRefObject<number>, get: (s) => s.trailerOpacity ?? 1 },
       { ref: stackOpacityRef, start: { current: 1 } as MutableRefObject<number>, get: (s) => s.stackOpacity },
+      { ref: ductOpacityRef, start: { current: 1 } as MutableRefObject<number>, get: (s) => (EXHAUST_VISIBLE_STEP_IDS.has(s.id) ? 1 : 0) },
     ],
     // trailerFade is module-scope, listed so a hot reload that re-creates it re-binds this table
-    [explodeRef, truckOpacityRef, cabTintRef, railOpacityRef, tankOpenRef, binOpenRef, tegOpenRef, trailerFade, stackOpacityRef]
+    [explodeRef, truckOpacityRef, cabTintRef, railOpacityRef, tankOpenRef, binOpenRef, tegOpenRef, trailerFade, stackOpacityRef, ductOpacityRef]
   );
 
   // A layout effect, not a passive one: the 3D scene renders through R3F's
@@ -3657,11 +3589,35 @@ function Rig({
   }, [onSelectPart]);
   const stackLabelNearRef = useRef(0);
   const moduleLabelRef = useRef(0);
+  const chamberLabelRef = useRef(0);
+  const ductOpacityRef = useRef(1);
   useFrame(() => {
-    exhaustVisibleRef.current = explodeRef.current < 0.5 && EXHAUST_VISIBLE_STEP_IDS.has(step.id) ? 1 : 0;
-    stackLabelNearRef.current = step.id === 'module-exterior' ? 1 : 0;
-    moduleLabelRef.current = step.id === 'module-exterior' ? 1 : 0;
+    // `step` changes the instant Next/Back is clicked, while the parts are still
+    // moving, so the labels also wait on explodeRef: otherwise the outside
+    // labels land on top of the inside ones
+    const explode = explodeRef.current;
+    exhaustVisibleRef.current = ductOpacityRef.current;
+    const outside = step.id === 'module-exterior' && explode < 0.1 ? 1 : 0;
+    stackLabelNearRef.current = outside;
+    moduleLabelRef.current = outside;
+    // only once the chambers are clear of the shell
+    chamberLabelRef.current = step.id === 'module-interior' && explode > 0.75 ? 1 : 0;
   });
+  const stackRef = useRef<THREE.Group>(null);
+  const truckRef = useRef<THREE.Group>(null);
+  const ductRef = useRef<THREE.Group>(null);
+  const fadeLayers = useRef<FadeLayer[]>([]);
+  useLayoutEffect(() => {
+    const truck = truckRef.current;
+    const stack = stackRef.current;
+    const duct = ductRef.current;
+    if (!truck || !stack || !duct) return;
+    fadeLayers.current = [
+      ...truckLayers(truck, truckOpacityRef, cabTintRef),
+      { amount: () => stackOpacityRef.current, show: (on) => (stack.visible = on) },
+      { amount: () => ductOpacityRef.current, show: (on) => (duct.visible = on) },
+    ];
+  }, [truckOpacityRef, cabTintRef, stackOpacityRef]);
   // Shared between TourController and HologramAutoRotate so the latter can
   // tell a real idle pause apart from "still mid-flight to this step" — see
   // HologramAutoRotate's own docstring for why that distinction matters.
@@ -3683,6 +3639,7 @@ function Rig({
         binOpenRef={binOpenRef}
         tegOpenRef={tegOpenRef}
         stackOpacityRef={stackOpacityRef}
+        ductOpacityRef={ductOpacityRef}
         transitioningRef={transitioningRef}
         onArrive={(id) => {
           // the camera has settled: labels re-measure their own distance (see labelFraming)
@@ -3717,12 +3674,13 @@ function Rig({
       <HoverClock />
       <LabelLayout />
       <GroundAndRail />
-      <TruckContext opacityRef={truckOpacityRef} cabTintRef={cabTintRef} onBackgroundClick={onBackgroundClick} />
-      <ExhaustStack opacityRef={stackOpacityRef} tegOpenRef={tegOpenRef} onSelectPart={onSelectPart} />
+      <TruckContext groupRef={truckRef} onBackgroundClick={onBackgroundClick} />
+      <ExhaustStack groupRef={stackRef} tegOpenRef={tegOpenRef} onSelectPart={onSelectPart} />
       <CaptureModule explodeRef={explodeRef} onSelectPart={onSelectPart} />
       <MountingRail opacityRef={railOpacityRef} onSelectPart={onSelectPart} />
       <ModuleInternals explodeRef={explodeRef} onSelectPart={onSelectPart} />
-      <ExhaustFeed visibleRef={exhaustVisibleRef} onSelectPart={onSelectPart} />
+      <group ref={ductRef}>
+      <ExhaustFeed onSelectPart={onSelectPart} />
       <FlowTrail
         activeRef={exhaustVisibleRef}
         waypointCount={2}
@@ -3731,6 +3689,8 @@ function Rig({
         emissive="#ff9d5c"
         loopSeconds={4}
       />
+      </group>
+      <FadeCompositor layers={fadeLayers} />
       <Label
         activeRef={moduleLabelRef}
         text="Exhaust inlet"
@@ -3794,7 +3754,7 @@ function Rig({
           font grew, so they're staggered on BOTH axes now (diagonal, not
           just vertical, separation) to keep them apart on screen too. */}
       <Label
-        activeRef={explodeRef}
+        activeRef={chamberLabelRef}
         text="Lean amine reservoir"
         fontSize={3}
         color={PART_FACTS.reservoir.accent}
@@ -3804,7 +3764,7 @@ function Rig({
         facingDir={MODULE_INTERIOR_FACING}
       />
       <Label
-        activeRef={explodeRef}
+        activeRef={chamberLabelRef}
         text="PCM thermal buffer"
         fontSize={3}
         color={PART_FACTS.pcm.accent}
@@ -3814,7 +3774,7 @@ function Rig({
         facingDir={MODULE_INTERIOR_FACING}
       />
       <Label
-        activeRef={explodeRef}
+        activeRef={chamberLabelRef}
         text="Rich amine pool"
         fontSize={3}
         color={PART_FACTS.pool.accent}
@@ -3824,7 +3784,7 @@ function Rig({
         facingDir={MODULE_INTERIOR_FACING}
       />
       <Label
-        activeRef={explodeRef}
+        activeRef={chamberLabelRef}
         text="De-tox chamber"
         fontSize={3}
         color={PART_FACTS.detox.accent}
@@ -3834,7 +3794,7 @@ function Rig({
         facingDir={MODULE_INTERIOR_FACING}
       />
       <Label
-        activeRef={explodeRef}
+        activeRef={chamberLabelRef}
         text="Demister pad"
         fontSize={3}
         // a distinct violet: the default white label (and its white dot) was
