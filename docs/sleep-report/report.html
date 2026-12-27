@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<!-- Source for public/reports/pre-sleep-screen-restriction.pdf. See README.md to rebuild. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pre-Sleep Screen Restriction and Adolescent Sleep</title>
+<style>
+@font-face { font-family: ReportCarlito; src: url(carlito-regular.ttf); font-weight: normal; font-style: normal; }
+@font-face { font-family: ReportCarlito; src: url(carlito-italic.ttf); font-weight: normal; font-style: italic; }
+@font-face { font-family: ReportCarlito; src: url(carlito-bolditalic.ttf); font-weight: bold; font-style: italic; }
+@font-face { font-family: ReportCarlito; src: url(carlito-bold.ttf); font-weight: bold; font-style: normal; }
+@page {
+  size: letter;
+  margin: 0.95in 0.9in 0.85in;
+  @top-right { content: "Pre-Sleep Screen Restriction and Adolescent Sleep"; font: italic 9pt ReportCarlito, Calibri, sans-serif; color: #777; vertical-align: bottom; padding-bottom: 6pt; border-bottom: 0.5pt solid #bbb; width: 100%; }
+  @bottom-center { content: "Page " counter(page); font: 9pt ReportCarlito, Calibri, sans-serif; color: #777; }
+}
+@page cover { @top-right { content: none; } @bottom-center { content: none; } }
+@page wide { size: 11in 8.5in; margin: 0.9in 0.6in 0.7in; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 11pt/1.55 ReportCarlito, Calibri, sans-serif; color: #111; }
+.cover { page: cover; height: 8.9in; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.cover div { border-top: 1.5pt solid #1f3864; border-bottom: 0.75pt solid #222; padding: 24pt 0 28pt; }
+.cover h1 { font-size: 17pt; color: #1f3864; margin: 0 0 8pt; }
+.cover p { margin: 6pt 0 0; }
+.cover .sub { color: #1f3864; font-weight: bold; }
+.cover .by { font-weight: bold; }
+.cover .kind { color: #666; font-style: italic; font-size: 10pt; }
+h2 { font-size: 15pt; color: #1f3864; margin: 18pt 0 8pt; break-after: avoid; }
+h3 { font-size: 12pt; color: #2e5597; margin: 14pt 0 6pt; break-after: avoid; }
+p { margin: 0 0 9pt; text-align: justify; orphans: 2; widows: 2; }
+.new { break-before: page; }
+.new > h2:first-child { margin-top: 0; }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; gap: 6pt; margin: 3pt 0; }
+.toc li.sub { padding-left: 16pt; }
+.toc li i { flex: 1; border-bottom: 1pt dotted #999; position: relative; top: -4pt; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; line-height: 1.35; margin: 4pt 0 8pt; break-inside: avoid; }
+th { background: #1f3864; color: #fff; }
+th, td { border: 0.5pt solid #999; padding: 3.5pt 6pt; text-align: center; }
+td:first-child, th:first-child { text-align: left; }
+.indent td:first-child { padding-left: 18pt; }
+.caption { font-size: 9.5pt; line-height: 1.4; margin-bottom: 8pt; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figcaption { font-size: 9.5pt; line-height: 1.4; margin-top: 4pt; }
+.refs p { padding-left: 30pt; text-indent: -30pt; text-align: left; margin-bottom: 6pt; line-height: 1.35; overflow-wrap: anywhere; }
+.shot { display: block; margin: 8pt auto 0; max-width: 100%; max-height: 6.9in; }
+.consent { font-size: 10pt; line-height: 1.3; }
+.consent h4 { margin: 7pt 0 3pt; font-size: 10pt; break-after: avoid; }
+.consent .title { text-align: center; font-size: 11.5pt; margin: 6pt 0; }
+.consent ul, .consent ol { margin: 0; padding-left: 26pt; }
+.consent p { margin: 0 0 5pt; }
+.wide { page: wide; }
+.wide table { break-inside: auto; font-size: 9pt; line-height: 1.2; }
+.wide td { padding: 1.8pt 4pt; text-align: center !important; }
+.wide th { text-align: center; }
+.wide tr { break-inside: avoid; }
+thead { display: table-header-group; }
+</style>
+</head>
+<body>
+
+<section class="cover"><div>
+  <h1>Pre-Sleep Screen Restriction and Adolescent Sleep:</h1>
+  <p class="sub">A Study of Subjective Quality and Objective Sleep</p>
+  <p class="by">Arnav Chandra</p>
+  <p class="kind">Independent Research · 2026</p>
+</div></section>
+
+<section class="new">
+<h2>Table of Contents</h2>
+<ul class="toc">
+  <li>Abstract<i></i><span>3</span></li>
+  <li>1. Introduction<i></i><span>3</span></li>
+  <li>2. Methods<i></i><span>4</span></li>
+  <li class="sub">2.1 Design<i></i><span>4</span></li>
+  <li class="sub">2.2 Participants<i></i><span>4</span></li>
+  <li class="sub">2.3 Measures<i></i><span>4</span></li>
+  <li class="sub">2.4 Analysis<i></i><span>5</span></li>
+  <li class="sub">2.5 Ethical Considerations<i></i><span>5</span></li>
+  <li>3. Results<i></i><span>5</span></li>
+  <li class="sub">3.1 Data Screening<i></i><span>5</span></li>
+  <li class="sub">3.2 Screen-free duration and subjective sleep quality<i></i><span>7</span></li>
+  <li class="sub">3.3 Rested level and awakenings<i></i><span>8</span></li>
+  <li class="sub">3.4 Screen-free duration and WASO<i></i><span>9</span></li>
+  <li>4. Discussion<i></i><span>9</span></li>
+  <li class="sub">4.1 Consistency with prior observational evidence<i></i><span>9</span></li>
+  <li class="sub">4.2 The WASO result fits experimental and mechanistic work<i></i><span>9</span></li>
+  <li class="sub">4.3 The effect of 60 minutes without screen<i></i><span>10</span></li>
+  <li class="sub">4.4 Limitations<i></i><span>10</span></li>
+  <li>5. Conclusion<i></i><span>10</span></li>
+  <li>Sources<i></i><span>12</span></li>
+  <li>Appendix A: Sign Up Form<i></i><span>14</span></li>
+  <li>Appendix B: Daily Sleep Data Collection Form<i></i><span>15</span></li>
+  <li>Appendix C: Informed Consent Form<i></i><span>17</span></li>
+  <li>Appendix D: Raw Participant Data<i></i><span>18</span></li>
+</ul>
+</section>
+
+<section class="new">
+<h2>Abstract</h2>
+<p><b>Background:</b> Sleep is an active process in which the day’s events are processed and energy is restored, with changes in brain activity and hormone release (Science of Sleep, n.d.), and insufficient sleep has been linked to depression and increased obesity risk in adolescents (Owens &amp; Adolescent Sleep Working Group, 2014). Screen use before bed is widely considered to disrupt sleep, yet few studies examine how long a screen-free period needs to be to produce a benefit, rather than simply whether screens matter at all. <b>Purpose:</b> This report investigates the relationship between the duration of a pre-sleep screen-free environment using both subjective and objective sleep measures in adolescents. <b>Methods:</b> In a within-subjects field design, each participant’s own data served as their baseline. Eight adolescents self-tracked their sleep, contributing 89 nights of data across three conditions: no restriction, a 30-minute screen-free period, and a 60-minute screen-free period. Subjective sleep quality and rested level were self-reported, with objective data being validated via a screenshot. Awakenings were self-reported, while wake after sleep onset (WASO) and sleep-stage composition were recorded via Apple Watch. <b>Results:</b> With a 30-minute screen-free period, subjective sleep quality was 1.04 points higher on average (five of eight participants up, three down; p = 0.19) and rested level 0.40 points higher (five up, one down, two unchanged; p = 0.094). A 60-minute period showed no added benefit. Awakening count and WASO showed no clear change at 30 minutes, and the 60-minute WASO result (six participants) was inconclusive. <b>Conclusion:</b> A brief screen-free period may improve perceived sleep. With eight participants and no randomised order, this is exploratory.</p>
+
+<h2>1. Introduction</h2>
+<p>Many people characterize their sleep quality by the amount of time asleep, and sleep quality is measured by the time spent in different stages, the frequency of waking, and subjective feelings upon waking. Fragmented sleep, in which sleep is repeatedly interrupted (measured here as wake time after sleep onset, WASO), has been shown to reduce daytime alertness even when total sleep time is not shortened (Roehrs et al., 1994; Stepanski, 2002). Insufficient sleep has been linked to depression and increased obesity risk in adolescents (Owens &amp; Adolescent Sleep Working Group, 2014), and short sleep predicted depressed mood and poorer grades a year later in a large adolescent cohort (Roberts et al., 2009). As a result, both objective and subjective indicators are necessary for an accurate analysis of sleep quality.</p>
+<p>Sleep regulation is governed by the homeostatic physiology of the circadian rhythm, which governs the sleep/wake cycle. Circadian rhythm is an internal clock that regulates alertness and melatonin production, responding to environmental light changes (Reddy &amp; Sharma, 2026). In the evening, low light levels promote melatonin secretion, a hormone that signals the body to prepare for sleep. Exposure to room light at this time has been shown to suppress melatonin and delay melatonin onset (Gooley et al., 2011). The delay makes it harder to fall asleep at the usual time, thus reducing sleep quality.</p>
+<p>Screens such as smartphones, tablets and laptops emit short-wavelength (blue) light, and light at night has been linked to circadian disruption and poor sleep (Haghani et al., 2024). Roughly 60% of American children and adolescents report regularly using screen devices during the hour before bedtime (Hale et al., 2018). Night-time social media use is thought to disrupt sleep partly through hyperarousal, and interactive use is especially arousing (Yu et al., 2024). The user experiences a combination of passive light exposure and physiological and psychological stimulation, negatively impacting sleep and rest. In a survey of 10,106 adults, regular bedtime use of almost all electronic devices was associated with worse sleep quality (AlShareef, 2022). The biological phase delay is experienced by those undergoing puberty. It results in a natural shift in circadian timing toward later times, causing adolescents to fall asleep later in the evening (Hagenauer et al., 2009). However, social demands, such as early-morning school commitments, impose restrictions on sleep quality.</p>
+
+<h2>2. Methods</h2>
+<h3>2.1 Design</h3>
+<p>A repeated-measures field design was used. Most participants contributed multiple nights to each of the three conditions categorized by the length of the enforced screen-free period before bed: Control (no restriction), a 30-minute restriction, and a 60-minute restriction of screens. Because each participant experienced more than one condition, each person’s control acts as their baseline.</p>
+<p>The order of conditions was not randomised. Six participants ran them in the order Control, 30-minute, then 60-minute (one of the six has no 60-minute nights). P1 returned to 30-minute nights after their 60-minute nights, and P7 ran the 30- and 60-minute nights first and Control last.</p>
+
+<h3>2.2 Participants</h3>
+<p>Eight adolescents signed up through a Google Form (see Appendix A), each self-tracking their sleep. The number of nights recorded per participant ranged from 4 to 16. One participant has no nights in the 60-minute condition, so analyses involving that condition rely on seven participants (six for WASO and sleep stages, since one participant’s single 60-minute night has no objective data).</p>
+
+<h3>2.3 Measures</h3>
+<p><b>Subjective results.</b> Each morning, participants recorded their overall sleep quality on a scale of 1-10 and a rested level on a scale of 1-5 via Google Forms (see Appendix B). The two ratings were collected separately to deduce any subjective effect. Participants also reported how many times they remembered waking up (0, 1, 2 or 3+, with 3+ coded as 3).</p>
+<p><b>Objective results.</b> An Apple Watch (Series 4 or newer) was used to track wake after sleep onset (WASO), which includes brief wakings that people often do not remember, total sleep time, and the proportion of the night spent in REM, core (light), and deep sleep. The watch estimates these variables using an accelerometer and heart rate rather than EEG, a limitation considered in the Discussion.</p>
+<p><b>Screen condition.</b> The amount of time deliberately spent without screens before sleep (0, 30, or 60 minutes).</p>
+
+<h3>2.4 Analysis</h3>
+<p>Nights from the same person are not independent, so comparisons are made between participants’ own averages, not between pooled nights. For each participant, the mean of their Control nights is their baseline, and each restricted condition is expressed as a change from it. Results give the average change and how many participants went up or down. For the two 30-minute subjective ratings, an exact two-sided Wilcoxon signed-rank test on the eight changes is also reported; it does not assume normally distributed data. Everything else is descriptive.</p>
+
+<h3>2.5 Ethical Considerations</h3>
+<p>Considering the experiment involves human participation, an informed consent form has been collected from all participants with parental consent (Appendix C), as the volunteers are minors. Participation is voluntary, and participants may withdraw at any time without consequences. All collected data is anonymous, and personal identifiers will be removed, except for gender. Email addresses will be collected solely for participant tracking, to compare participants among themselves, and will be removed before data analysis to remain anonymous.</p>
+
+<h2>3. Results</h2>
+<h3>3.1 Data Screening</h3>
+<p>The dataset contains 89 nights from 8 participants (control: 43 nights; 30-minute: 24 nights; 60-minute: 22 nights). Ten values were missing across three nights: one participant’s single 60-minute night (P2, night 4) has no WASO or sleep-stage data, one control night (P4, night 4) has no total sleep time, and one control night (P8, night 7) has no total sleep, WASO or sleep-stage data. WASO results therefore use 21 of the 22 60-minute nights (six participants) and 42 of the 43 control nights, while total sleep and sleep-stage percentages use 41 of the 43 control nights. Two observations were identified and retained as biologically plausible: one participant woke up far more than any other in every condition, indicating a WASO outlier, and another participant’s single 60-minute night received the joint lowest quality rating in the dataset.</p>
+<p>Three further problems in the raw data were checked against the original Apple Health screenshots. First, two control nights from the same participant (P8, nights 1 and 7) had identical total sleep, WASO and sleep-stage values but different quality and rested ratings. The screenshots show that the same night (Feb 2) was uploaded twice, so night 7’s objective values were set to missing and its ratings were kept. Second, on eight of the 82 nights with both a recorded time asleep and stage data, the REM, core and deep minutes do not add up to total sleep time, with differences from 12 to 160 minutes. The screenshots show that Apple Health counted part of those nights as asleep without assigning a stage, so those recorded values stand as they are. Third, one total sleep entry (P5, night 9) was a typing error (375 instead of 374) and was corrected.</p>
+<p>One participant (P4) submitted six 60-minute entries together on February 28, after the study period. Two of them reused Apple Health screenshots already counted as 30-minute nights and are not included. The other four (February 17, 18, 19 and 21) are separate nights and are included. Their screenshots show time in bed rather than time asleep, so total sleep for these four nights is the sum of the sleep stages; on the last of them, the stages plus time awake add up to more than the time in bed.</p>
+<p>All results below use the data as recorded in Appendix D after these corrections. One 30-minute night (P7, night 6) has only 191 minutes of total sleep (the next lowest is 279), and awakenings never exceed 3 because the form’s top answer was 3 or more, which 35 of the 89 nights reached.</p>
+
+<p class="caption"><b>Table 1.</b> Sleep outcomes by condition (all nights pooled, for description only). Values are mean ± SD unless noted. (full data in Appendix D)</p>
+<table>
+  <tr><th>Measure</th><th>Control</th><th>30-min</th><th>60-min</th></tr>
+  <tr><td>Nights/participants</td><td>43 / 8</td><td>24 / 8</td><td>22 / 7</td></tr>
+  <tr><td>Sleep quality (1–10)</td><td>6.49 ± 1.67</td><td>7.92 ± 1.18</td><td>7.00 ± 1.98</td></tr>
+  <tr class="indent"><td>median [range]</td><td>7 [3–9]</td><td>8 [6–10]</td><td>7.5 [2–10]</td></tr>
+  <tr><td>WASO (min)</td><td>16.5 ± 21.7</td><td>19.3 ± 30.4</td><td>30.5 ± 33.7</td></tr>
+  <tr class="indent"><td>median [range]</td><td>9.5 [0–96]</td><td>5.5 [1–125]</td><td>16 [0–121]</td></tr>
+  <tr><td>Rested level (1–5)</td><td>3.53 ± 0.83</td><td>4.12 ± 0.74</td><td>3.77 ± 1.11</td></tr>
+  <tr><td>Awakenings (count)</td><td>1.98 ± 1.14</td><td>1.42 ± 1.25</td><td>1.77 ± 1.19</td></tr>
+  <tr><td>Total sleep (min)</td><td>430 ± 83</td><td>445 ± 101</td><td>416 ± 92</td></tr>
+  <tr><td>REM / Core / Deep (%)</td><td>22 / 62 / 14</td><td>24 / 59 / 15</td><td>26 / 58 / 16</td></tr>
+</table>
+<p class="caption">Note. REM/Core/Deep percentages are the average of each night’s percentage of total sleep time within each condition; averaging each participant’s own percentage first produces values within ±1.04 percentage points. Because the stage minutes do not always add up to total sleep time (see Section 3.1), the three percentages do not sum to 100. Percentages were calculated from the raw data. In the 60-min column, WASO and REM/Core/Deep use 21 nights from 6 participants; in the Control column, WASO uses 42 nights, and total sleep and REM/Core/Deep use 41 nights.</p>
+<p>The pooled averages in Table 1 show the best quality in the 30-minute condition; however, these figures mix the effect of the condition with stable between-person differences and with the unequal number of nights each participant logged. WASO was right-skewed in all conditions: most participants spent little time awake after falling asleep, while a few remained awake for much longer.</p>
+
+<h3>3.2 Screen-free duration and subjective sleep quality</h3>
+<p>Relative to each participant’s own baseline, sleep quality was 1.04 points higher on average in the 30-minute condition. Five of eight participants rated it higher and three lower (two by 1.0 point and one by 0.05 points). The Wilcoxon test gives p = 0.19, so the data suggest an improvement but do not establish one.</p>
+<p>The 60-minute condition showed no added benefit. Among the seven participants who had it, quality averaged 0.45 points below their own Control and 1.32 points below their own 30-minute nights, yet five of the seven rated it above Control. The negative average comes from P2’s single 60-minute night, rated 2: without it, the change from Control is +0.48.</p>
+
+<p class="caption"><b>Table 2.</b> Sleep quality (1–10) for each participant: average per condition, and change from their own Control.</p>
+<table>
+  <tr><th>Participant</th><th>Control</th><th>30-min</th><th>60-min</th><th>Change at 30</th><th>Change at 60</th></tr>
+  <tr><td>P1</td><td>8.67</td><td>7.67</td><td>7.50</td><td>−1.00</td><td>−1.17</td></tr>
+  <tr><td>P2</td><td>8.00</td><td>7.00</td><td>2.00</td><td>−1.00</td><td>−6.00</td></tr>
+  <tr><td>P3</td><td>6.67</td><td>9.00</td><td>7.40</td><td>+2.33</td><td>+0.73</td></tr>
+  <tr><td>P4</td><td>5.60</td><td>8.33</td><td>5.75</td><td>+2.73</td><td>+0.15</td></tr>
+  <tr><td>P5</td><td>6.30</td><td>8.50</td><td>–</td><td>+2.20</td><td>–</td></tr>
+  <tr><td>P6</td><td>6.80</td><td>6.75</td><td>8.50</td><td>−0.05</td><td>+1.70</td></tr>
+  <tr><td>P7</td><td>7.00</td><td>7.33</td><td>7.67</td><td>+0.33</td><td>+0.67</td></tr>
+  <tr><td>P8</td><td>5.90</td><td>8.67</td><td>6.67</td><td>+2.77</td><td>+0.77</td></tr>
+  <tr><td><b>Average</b></td><td></td><td></td><td></td><td><b>+1.04</b></td><td><b>−0.45</b></td></tr>
+</table>
+<p>Figure 1 shows each participant’s results across the three conditions, and Figure 2 shows how much each one changed from where they started, and experiences varied widely. Excluding the participant with the highest WASO (P3), the 30-minute quality change is +0.85 points.</p>
+<figure>
+  <img src="fig1.png" alt="Sleep quality and WASO for each participant across the three conditions">
+  <figcaption><b>Figure 1.</b> Per-participant results across conditions for (a) sleep quality and (b) wake after sleep onset (WASO). Each coloured line is one participant; the heavy black line is the group mean. The group mean uses eight participants at Control and 30-min and seven at 60-min (six for WASO).</figcaption>
+</figure>
+<figure>
+  <img src="fig2.png" alt="Change from each participant's own Control for sleep quality and WASO">
+  <figcaption><b>Figure 2.</b> Change from each participant’s own Control baseline for (a) sleep quality and (b) WASO. Green points are the 30-minute condition, red the 60-minute; dashed lines are condition means.</figcaption>
+</figure>
+
+<h3>3.3 Rested level and awakenings</h3>
+<p>The separate rested-level rating moved in the same direction under the 30-minute restriction: +0.40 points on average, with five participants up, one down and two unchanged (p = 0.094). The two ratings are closely related (r = 0.75 from night to night), so this is not independent confirmation. At 60 minutes, rested level was close to unchanged (−0.10 points).</p>
+<p>The number of remembered awakenings did not change clearly with condition (−0.16 at 30 minutes and +0.15 at 60 minutes). The two subjective ratings rose at 30 minutes while neither wake measure showed a clear change.</p>
+
+<h3>3.4 Screen-free duration and WASO</h3>
+<p>There was no clear association between screen-free duration and wake after sleep onset. The average change at 30 minutes was small (+2.8 minutes; four participants up, four down). At 60 minutes it was +8.6 minutes (six participants; four up, two down), which is inconclusive rather than evidence of no change. Without P3, the 60-minute change is +7.7 minutes (Figure 1b).</p>
+<p>Total sleep time was checked as another explanation for the quality difference. Pooled averages were similar across conditions (430, 445 and 416 minutes). Participant by participant, the average change was +19.5 minutes at 30 minutes, although five of the eight slept less, and −4.2 minutes at 60 minutes. Participants whose total sleep rose more at 30 minutes also tended to have larger quality gains (r = 0.67), so part of the 30-minute difference may reflect longer sleep.</p>
+<p>In the six participants with sleep-stage data in all three conditions, core (light) sleep fell with longer restriction (61.1%, 58.0% and 56.7% of total sleep), while deep sleep rose (14.2%, 16.3%, 17.1%) and REM showed no steady trend (24.2%, 25.7%, 25.4%). These are descriptive patterns from six people and are best treated as questions for a future study.</p>
+
+<h2>4. Discussion</h2>
+<p>In this study, a 30-minute pre-sleep screen-free period went with higher ratings of sleep: roughly one point more on a 10-point quality scale, and a rise in the same direction on the separate rested-level measure, while WASO did not clearly change. A full hour of restriction did not prove to be more effective than 30 minutes.</p>
+<h3>4.1 Consistency with prior observational evidence</h3>
+<p>The idea that a screen-free wind-down is associated with better-rated sleep aligns with the direction of observational studies. In 532 university students, using a computer or mobile phone in bed was associated with more insomnia symptoms, and mobile phone use also with a later chronotype (Fossum et al., 2014); in 55 adolescents, media use after getting into bed was associated with lower actigraphic sleep efficiency (Fobian et al., 2016).</p>
+<h3>4.2 The WASO result fits experimental and mechanistic work</h3>
+<p>The lack of a clear effect on WASO at 30 minutes is consistent with the physiology of melatonin timing. Room light before bedtime delays melatonin onset and shortens its duration (Gooley et al., 2011), and because melatonin onset is associated with a rise in sleep propensity, the main effect would be expected at the start of the night, as a longer time to fall asleep, rather than as more awakenings after sleep onset. This is an inference rather than a finding of this study, and the evidence is not one-sided: in adolescents, being woken at night by a mobile phone and using media in bed were both associated with lower sleep efficiency (Fobian et al., 2016), so mid-sleep disruption from devices cannot be ruled out.</p>
+<h3>4.3 The effect of 60 minutes without screen</h3>
+<p>A benefit at 30 minutes and none beyond it is odd, because a regular light-exposure model predicts that more screen-free time should be uniformly better. The pattern may not be real, since it rests largely on one night (Section 3.2). Two ideas could explain it if it is. First, the pre-sleep screen window may matter less than expected: in a laboratory study of eight athletes, two hours of tablet use before bed did not significantly change sleep quality or quantity (Jones et al., 2018), so the gain from extending a screen-free gap from 30 to 60 minutes may be insignificant. Second, a longer buffer is harder to adhere to and may disrupt the participant’s established pre-sleep routine, adding noise rather than benefit.</p>
+<h3>4.4 Limitations</h3>
+<p><b>Order of conditions.</b> The order was not randomised, and most participants ran Control first and the longest restriction last. Differences between conditions therefore cannot be separated from the passage of time, habituation, or changes in the school week, which makes this the main limitation of the study.</p>
+<p><b>Sample.</b> Eight participants, seven for the 60-minute condition and six for its WASO and sleep stages, are too few to rule out chance. Nights were also very unequal (one control night for P2, ten each for P5 and P8, who together supply 47% of control nights).</p>
+<p><b>Starting point.</b> Participants with lower Control ratings gained the most at 30 minutes (r = −0.91), which fits regression to the mean, or a ceiling for those who already rated their sleep highly.</p>
+<p><b>Measurement.</b> Participants knew the hypothesis and may have rated restricted nights more favourably. Screen restriction was self-reported and unverified. Some entries, including all of P4’s 60-minute ones, were submitted days after the night they describe, so their ratings may rely on memory. WASO and sleep stages came from a consumer wearable. Awakenings were recalled from memory and capped at 3. Sleep-onset latency, the measure most directly linked to the melatonin mechanism in Section 4.2 (Gooley et al., 2011), was not recorded.</p>
+<p><b>Causality.</b> The design is observational and within a single small group, so it identifies associations, not causes.</p>
+
+<h2>5. Conclusion</h2>
+<p>In eight adolescents, a 30-minute pre-sleep screen-free period was associated with somewhat higher subjective sleep quality, with no added benefit from a longer period and no clear change in wake after sleep onset, although these results are exploratory. Better-rated sleep without a clear change in awakenings is consistent with a mechanism in which light before bed delays melatonin onset, which would mainly affect falling asleep rather than wakings during sleep (Gooley et al., 2011), though this was not tested here. A short 30-minute screen-free window may be part of the common sleep-hygiene advice that does work. In screen-sleep research, the answer may depend on whether sleep is measured subjectively or objectively.</p>
+<p><b>Competing interests:</b> The author declares none.</p>
+
+<section class="new refs">
+<h2>Sources</h2>
+<p>AlShareef, S. M. (2022). The impact of bedtime technology use on sleep quality and excessive daytime sleepiness in adults. <i>Sleep Science</i>, 15(Spec 2), 318–327. https://doi.org/10.5935/1984-0063.20200128</p>
+<p>Fobian, A. D., Avis, K., &amp; Schwebel, D. C. (2016). Impact of Media Use on Adolescent Sleep Efficiency. <i>Journal of Developmental &amp; Behavioral Pediatrics</i>, 37(1), 9–14. https://doi.org/10.1097/DBP.0000000000000239</p>
+<p>Fossum, I. N., Nordnes, L. T., Storemark, S. S., Bjorvatn, B., &amp; Pallesen, S. (2014). The Association Between Use of Electronic Media in Bed Before Going to Sleep and Insomnia Symptoms, Daytime Sleepiness, Morningness, and Chronotype. <i>Behavioral Sleep Medicine</i>, 12(5), 343–357. https://doi.org/10.1080/15402002.2013.819468</p>
+<p>Gooley, J. J., Chamberlain, K., Smith, K. A., Khalsa, S. B. S., Rajaratnam, S. M. W., Van Reen, E., Zeitzer, J. M., Czeisler, C. A., &amp; Lockley, S. W. (2011). Exposure to Room Light before Bedtime Suppresses Melatonin Onset and Shortens Melatonin Duration in Humans. <i>The Journal of Clinical Endocrinology and Metabolism</i>, 96(3), E463–E472. https://doi.org/10.1210/jc.2010-2098</p>
+<p>Hagenauer, M. H., Perryman, J. I., Lee, T. M., &amp; Carskadon, M. A. (2009). Adolescent Changes in the Homeostatic and Circadian Regulation of Sleep. <i>Developmental Neuroscience</i>, 31(4), 276–284. https://doi.org/10.1159/000216538</p>
+<p>Haghani, M., Abbasi, S., Abdoli, L., Shams, S. F., Baha’addini Baigy Zarandi, B. F., Shokrpour, N., Jahromizadeh, A., Mortazavi, S. A., &amp; Mortazavi, S. M. J. (2024). Blue Light and Digital Screens Revisited: A New Look at Blue Light from the Vision Quality, Circadian Rhythm and Cognitive Functions Perspective. <i>Journal of Biomedical Physics &amp; Engineering</i>, 14(3), 213–228. https://doi.org/10.31661/jbpe.v0i0.2106-1355</p>
+<p>Hale, L., Kirschen, G. W., LeBourgeois, M. K., Gradisar, M., Garrison, M. M., Montgomery-Downs, H., Kirschen, H., McHale, S. M., Chang, A.-M., &amp; Buxton, O. M. (2018). Youth screen media habits and sleep: Sleep-friendly screen-behavior recommendations for clinicians, educators, and parents. <i>Child and Adolescent Psychiatric Clinics of North America</i>, 27(2), 229–245. https://doi.org/10.1016/j.chc.2017.11.014</p>
+<p>Jones, M. J., Peeling, P., Dawson, B., Halson, S., Miller, J., Dunican, I., Clarke, M., Goodman, C., &amp; Eastwood, P. (2018). Evening electronic device use: The effects on alertness, sleep and next-day physical performance in athletes. <i>Journal of Sports Sciences</i>, 36(2), 162–170. https://doi.org/10.1080/02640414.2017.1287936</p>
+<p>Owens, J., &amp; Adolescent Sleep Working Group, Committee on Adolescence. (2014). Insufficient sleep in adolescents and young adults: An update on causes and consequences. <i>Pediatrics</i>, 134(3), e921–e932. https://doi.org/10.1542/peds.2014-1696</p>
+<p>Reddy, S., &amp; Sharma, S. (2026). Physiology, Circadian Rhythm. In <i>StatPearls</i>. StatPearls Publishing. http://www.ncbi.nlm.nih.gov/books/NBK519507/</p>
+<p>Roberts, R. E., Roberts, C. R., &amp; Duong, H. T. (2009). Sleepless in adolescence: Prospective data on sleep deprivation, health and functioning. <i>Journal of Adolescence</i>, 32(5), 1045–1057. https://doi.org/10.1016/j.adolescence.2009.03.007</p>
+<p>Roehrs, T., Merlotti, L., Petrucelli, N., Stepanski, E., &amp; Roth, T. (1994). Experimental sleep fragmentation. <i>Sleep</i>, 17(5), 438–443. https://doi.org/10.1093/sleep/17.5.438</p>
+<p>Science of Sleep: What is Sleep? | Sleep Medicine. (n.d.). Retrieved March 25, 2026, from https://sleep.hms.harvard.edu/education-training/public-education/sleep-and-health-education-program/sleep-health-education-47</p>
+<p>Stepanski, E. J. (2002). The effect of sleep fragmentation on daytime function. <i>Sleep</i>, 25(3), 268–276. https://doi.org/10.1093/sleep/25.3.268</p>
+<p>Yu, D. J., Wing, Y. K., Li, T. M. H., &amp; Chan, N. Y. (2024). The Impact of Social Media Use on Sleep and Mental Health in Youth: A Scoping Review. <i>Current Psychiatry Reports</i>, 26(3), 104–119. https://doi.org/10.1007/s11920-024-01481-9</p>
+</section>
+
+<section class="new">
+<h2>Appendix A: Sign Up Form</h2>
+<p>The use of a Google Form to collect data from the participants.</p>
+<img class="shot" src="appendix-a.png" alt="Sign up form">
+</section>
+<section class="new">
+<h2>Appendix B: Daily Sleep Data Collection Form</h2>
+<p>Daily collection form of data for subjective and objective data.</p>
+<img class="shot" src="appendix-b1.png" alt="Daily form, first part">
+</section>
+<section class="new">
+<img class="shot" style="max-height: 8.6in" src="appendix-b2.png" alt="Daily form, second part">
+</section>
+
+<section class="new consent">
+<h2>Appendix C: Informed Consent Form</h2>
+<p>Section 2.5 references informed consent collected from all participants with parental consent. Below is the template of the form that was distributed.</p>
+<p class="title"><b>Sleep Study – Participant Instructions and Consent Form</b></p>
+<h4>Requirements:</h4>
+<ul><li>Complete the form first thing in the morning after waking.</li><li>Accurately enter the requested information each day.</li></ul>
+<h4>Information Collected:</h4>
+<ul>
+  <li>Email (used only for tracking)</li>
+  <li>Sleep data from Apple Health:<ul><li>Bedtime and wake time</li><li>Duration of sleep stages</li><li>Total sleep duration</li></ul></li>
+  <li>Subjective measures:<ul><li>Sleep quality</li><li>How rested you feel</li><li>Number of times you remember waking up</li></ul></li>
+  <li>Screen use: Duration of screen exposure within 60 minutes before bedtime</li>
+</ul>
+<h4>Time Commitment:</h4>
+<ul><li>The form should take approximately 2 minutes per day.</li></ul>
+<h4>Experimental Task:</h4>
+<ul><li>You will be asked to adjust your screen time before bed according to the experiment instructions.</li></ul>
+<h4>Informed Consent</h4>
+<h4>Please read and acknowledge the following statements before participating:</h4>
+<ol>
+  <li>I understand that the purpose of this study is to explore the relationship between screen use before bedtime and sleep quality.</li>
+  <li>I understand that participation is voluntary, and I may withdraw at any time without penalty.</li>
+  <li>I consent to provide sleep data (both objective from Apple Health and subjective self-report) for research purposes.</li>
+  <li>I understand that my data will be anonymized and stored securely. Screenshots and email addresses are used only for verification and tracking.</li>
+  <li>I understand that the results may be used in an academic report (Extended Essay) or scientific report.</li>
+  <li>I confirm that I have read and understood these statements and agree to participate.</li>
+</ol>
+<h4>For Participants Under 18</h4>
+<ul><li>Parent or guardian consent is required for participation.</li><li>Please confirm below that your parent/guardian has reviewed and approved your participation in the study.</li></ul>
+<h4>Consent Confirmation</h4>
+<p>☐ I am under 18 years old and have parental/guardian consent to participate.</p>
+<p>☐ I have read and understood the instructions and agree to participate in this study.</p>
+<p style="margin-top:10pt">Parent / Guardian Signature: ________________________________________</p>
+<p style="margin-top:10pt">Participant Signature: ________________________________________________</p>
+</section>
+
+<section class="wide">
+<h2 style="margin-top:0">Appendix D: Raw Participant Data</h2>
+<p>Table A1 lists the night-by-night dataset underlying Table 1 in the main report of all 89 nights. Participants are strictly identified by code (P1-P8) to preserve anonymity. A dash ( - ) indicates that data were missing or unusable. Night numbers group each participant’s nights by condition and do not show the order in which they were recorded.</p>
+<table>
+<thead><tr><th>Participant</th><th>Condition</th><th>Night #</th><th>Quality (1–10)</th><th>Rested (1–5)</th><th>Awakenings</th><th>Total Sleep (min)</th><th>WASO (min)</th><th>REM (min)</th><th>Core (min)</th><th>Deep (min)</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>Control</td><td>1</td><td>9</td><td>4</td><td>3</td><td>454</td><td>4</td><td>119</td><td>290</td><td>45</td></tr>
+<tr><td>P1</td><td>Control</td><td>2</td><td>8</td><td>4</td><td>0</td><td>340</td><td>1</td><td>92</td><td>151</td><td>97</td></tr>
+<tr><td>P1</td><td>Control</td><td>3</td><td>9</td><td>5</td><td>0</td><td>450</td><td>0</td><td>116</td><td>273</td><td>61</td></tr>
+<tr><td>P1</td><td>30-min</td><td>4</td><td>8</td><td>4</td><td>0</td><td>457</td><td>8</td><td>117</td><td>254</td><td>86</td></tr>
+<tr><td>P1</td><td>30-min</td><td>5</td><td>7</td><td>5</td><td>0</td><td>311</td><td>4</td><td>63</td><td>182</td><td>66</td></tr>
+<tr><td>P1</td><td>30-min</td><td>6</td><td>8</td><td>4</td><td>0</td><td>427</td><td>2</td><td>113</td><td>225</td><td>89</td></tr>
+<tr><td>P1</td><td>60-min</td><td>7</td><td>7</td><td>3</td><td>1</td><td>395</td><td>16</td><td>95</td><td>224</td><td>76</td></tr>
+<tr><td>P1</td><td>60-min</td><td>8</td><td>8</td><td>5</td><td>0</td><td>338</td><td>0</td><td>75</td><td>170</td><td>93</td></tr>
+<tr><td>P2</td><td>Control</td><td>1</td><td>8</td><td>4</td><td>0</td><td>478</td><td>12</td><td>95</td><td>332</td><td>39</td></tr>
+<tr><td>P2</td><td>30-min</td><td>2</td><td>7</td><td>4</td><td>0</td><td>473</td><td>9</td><td>106</td><td>318</td><td>49</td></tr>
+<tr><td>P2</td><td>30-min</td><td>3</td><td>7</td><td>3</td><td>0</td><td>438</td><td>66</td><td>87</td><td>329</td><td>22</td></tr>
+<tr><td>P2</td><td>60-min</td><td>4</td><td>2</td><td>3</td><td>1</td><td>516</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>P3</td><td>Control</td><td>1</td><td>7</td><td>4</td><td>2</td><td>457</td><td>85</td><td>134</td><td>286</td><td>37</td></tr>
+<tr><td>P3</td><td>Control</td><td>2</td><td>8</td><td>5</td><td>3</td><td>503</td><td>65</td><td>109</td><td>361</td><td>33</td></tr>
+<tr><td>P3</td><td>Control</td><td>3</td><td>9</td><td>4</td><td>2</td><td>532</td><td>47</td><td>127</td><td>374</td><td>31</td></tr>
+<tr><td>P3</td><td>Control</td><td>4</td><td>6</td><td>4</td><td>3</td><td>367</td><td>42</td><td>128</td><td>212</td><td>27</td></tr>
+<tr><td>P3</td><td>Control</td><td>5</td><td>3</td><td>4</td><td>3</td><td>545</td><td>96</td><td>116</td><td>371</td><td>58</td></tr>
+<tr><td>P3</td><td>Control</td><td>6</td><td>7</td><td>4</td><td>3</td><td>441</td><td>29</td><td>108</td><td>258</td><td>75</td></tr>
+<tr><td>P3</td><td>30-min</td><td>7</td><td>8</td><td>5</td><td>3</td><td>474</td><td>125</td><td>129</td><td>313</td><td>32</td></tr>
+<tr><td>P3</td><td>30-min</td><td>8</td><td>9</td><td>5</td><td>3</td><td>561</td><td>61</td><td>157</td><td>335</td><td>69</td></tr>
+<tr><td>P3</td><td>30-min</td><td>9</td><td>10</td><td>5</td><td>2</td><td>506</td><td>26</td><td>134</td><td>313</td><td>59</td></tr>
+<tr><td>P3</td><td>30-min</td><td>10</td><td>9</td><td>4</td><td>3</td><td>508</td><td>69</td><td>122</td><td>326</td><td>60</td></tr>
+<tr><td>P3</td><td>60-min</td><td>11</td><td>7</td><td>3</td><td>2</td><td>357</td><td>24</td><td>135</td><td>183</td><td>39</td></tr>
+<tr><td>P3</td><td>60-min</td><td>12</td><td>8</td><td>5</td><td>3</td><td>561</td><td>81</td><td>154</td><td>355</td><td>52</td></tr>
+<tr><td>P3</td><td>60-min</td><td>13</td><td>8</td><td>4</td><td>2</td><td>440</td><td>121</td><td>124</td><td>294</td><td>22</td></tr>
+<tr><td>P3</td><td>60-min</td><td>14</td><td>6</td><td>5</td><td>3</td><td>418</td><td>87</td><td>101</td><td>274</td><td>43</td></tr>
+<tr><td>P3</td><td>60-min</td><td>15</td><td>8</td><td>5</td><td>3</td><td>498</td><td>54</td><td>106</td><td>323</td><td>69</td></tr>
+<tr><td>P4</td><td>Control</td><td>1</td><td>7</td><td>4</td><td>1</td><td>409</td><td>1</td><td>78</td><td>283</td><td>48</td></tr>
+<tr><td>P4</td><td>Control</td><td>2</td><td>4</td><td>3</td><td>1</td><td>382</td><td>1</td><td>64</td><td>266</td><td>52</td></tr>
+<tr><td>P4</td><td>Control</td><td>3</td><td>5</td><td>3</td><td>3</td><td>449</td><td>11</td><td>92</td><td>312</td><td>45</td></tr>
+<tr><td>P4</td><td>Control</td><td>4</td><td>5</td><td>4</td><td>3</td><td>—</td><td>12</td><td>78</td><td>363</td><td>33</td></tr>
+<tr><td>P4</td><td>Control</td><td>5</td><td>7</td><td>4</td><td>1</td><td>396</td><td>4</td><td>103</td><td>236</td><td>57</td></tr>
+<tr><td>P4</td><td>30-min</td><td>6</td><td>8</td><td>4</td><td>0</td><td>403</td><td>5</td><td>100</td><td>232</td><td>71</td></tr>
+<tr><td>P4</td><td>30-min</td><td>7</td><td>8</td><td>5</td><td>0</td><td>531</td><td>1</td><td>145</td><td>313</td><td>73</td></tr>
+<tr><td>P4</td><td>30-min</td><td>8</td><td>9</td><td>5</td><td>1</td><td>590</td><td>3</td><td>142</td><td>363</td><td>85</td></tr>
+<tr><td>P4</td><td>60-min</td><td>9</td><td>5</td><td>2</td><td>1</td><td>269</td><td>2</td><td>62</td><td>151</td><td>56</td></tr>
+<tr><td>P4</td><td>60-min</td><td>10</td><td>6</td><td>4</td><td>2</td><td>526</td><td>10</td><td>117</td><td>350</td><td>59</td></tr>
+<tr><td>P4</td><td>60-min</td><td>11</td><td>2</td><td>1</td><td>3</td><td>235</td><td>7</td><td>42</td><td>135</td><td>58</td></tr>
+<tr><td>P4</td><td>60-min</td><td>12</td><td>10</td><td>5</td><td>1</td><td>598</td><td>50</td><td>146</td><td>387</td><td>65</td></tr>
+<tr><td>P5</td><td>Control</td><td>1</td><td>4</td><td>2</td><td>3</td><td>344</td><td>24</td><td>70</td><td>201</td><td>73</td></tr>
+<tr><td>P5</td><td>Control</td><td>2</td><td>7</td><td>3</td><td>2</td><td>306</td><td>3</td><td>58</td><td>176</td><td>72</td></tr>
+<tr><td>P5</td><td>Control</td><td>3</td><td>8</td><td>4</td><td>2</td><td>530</td><td>5</td><td>110</td><td>370</td><td>50</td></tr>
+<tr><td>P5</td><td>Control</td><td>4</td><td>7</td><td>4</td><td>1</td><td>633</td><td>5</td><td>123</td><td>461</td><td>49</td></tr>
+<tr><td>P5</td><td>Control</td><td>5</td><td>8</td><td>4</td><td>3</td><td>487</td><td>21</td><td>67</td><td>284</td><td>50</td></tr>
+<tr><td>P5</td><td>Control</td><td>6</td><td>8</td><td>4</td><td>2</td><td>611</td><td>14</td><td>77</td><td>491</td><td>43</td></tr>
+<tr><td>P5</td><td>Control</td><td>7</td><td>4</td><td>2</td><td>3</td><td>528</td><td>10</td><td>53</td><td>309</td><td>91</td></tr>
+<tr><td>P5</td><td>Control</td><td>8</td><td>6</td><td>3</td><td>3</td><td>559</td><td>18</td><td>94</td><td>330</td><td>69</td></tr>
+<tr><td>P5</td><td>Control</td><td>9</td><td>5</td><td>3</td><td>3</td><td>374</td><td>6</td><td>59</td><td>255</td><td>60</td></tr>
+<tr><td>P5</td><td>Control</td><td>10</td><td>6</td><td>4</td><td>3</td><td>366</td><td>15</td><td>46</td><td>232</td><td>88</td></tr>
+<tr><td>P5</td><td>30-min</td><td>11</td><td>9</td><td>4</td><td>3</td><td>649</td><td>10</td><td>83</td><td>331</td><td>75</td></tr>
+<tr><td>P5</td><td>30-min</td><td>12</td><td>8</td><td>4</td><td>3</td><td>545</td><td>20</td><td>70</td><td>270</td><td>58</td></tr>
+<tr><td>P6</td><td>Control</td><td>1</td><td>7</td><td>3</td><td>3</td><td>418</td><td>19</td><td>85</td><td>277</td><td>56</td></tr>
+<tr><td>P6</td><td>Control</td><td>2</td><td>6</td><td>3</td><td>0</td><td>421</td><td>0</td><td>85</td><td>298</td><td>38</td></tr>
+<tr><td>P6</td><td>Control</td><td>3</td><td>8</td><td>4</td><td>1</td><td>442</td><td>2</td><td>116</td><td>247</td><td>79</td></tr>
+<tr><td>P6</td><td>Control</td><td>4</td><td>7</td><td>4</td><td>0</td><td>451</td><td>0</td><td>116</td><td>267</td><td>68</td></tr>
+<tr><td>P6</td><td>Control</td><td>5</td><td>6</td><td>3</td><td>2</td><td>447</td><td>9</td><td>132</td><td>285</td><td>30</td></tr>
+<tr><td>P6</td><td>30-min</td><td>6</td><td>7</td><td>4</td><td>2</td><td>417</td><td>4</td><td>113</td><td>240</td><td>64</td></tr>
+<tr><td>P6</td><td>30-min</td><td>7</td><td>7</td><td>3</td><td>2</td><td>400</td><td>3</td><td>106</td><td>259</td><td>35</td></tr>
+<tr><td>P6</td><td>30-min</td><td>8</td><td>7</td><td>4</td><td>2</td><td>415</td><td>13</td><td>104</td><td>265</td><td>46</td></tr>
+<tr><td>P6</td><td>30-min</td><td>9</td><td>6</td><td>3</td><td>2</td><td>397</td><td>1</td><td>115</td><td>240</td><td>42</td></tr>
+<tr><td>P6</td><td>60-min</td><td>10</td><td>8</td><td>4</td><td>3</td><td>423</td><td>23</td><td>90</td><td>256</td><td>77</td></tr>
+<tr><td>P6</td><td>60-min</td><td>11</td><td>9</td><td>5</td><td>3</td><td>445</td><td>68</td><td>136</td><td>211</td><td>98</td></tr>
+<tr><td>P6</td><td>60-min</td><td>12</td><td>9</td><td>5</td><td>3</td><td>418</td><td>18</td><td>96</td><td>194</td><td>53</td></tr>
+<tr><td>P6</td><td>60-min</td><td>13</td><td>8</td><td>4</td><td>3</td><td>350</td><td>10</td><td>78</td><td>231</td><td>41</td></tr>
+<tr><td>P7</td><td>Control</td><td>1</td><td>6</td><td>3</td><td>0</td><td>341</td><td>27</td><td>77</td><td>217</td><td>47</td></tr>
+<tr><td>P7</td><td>Control</td><td>2</td><td>7</td><td>4</td><td>0</td><td>348</td><td>20</td><td>91</td><td>181</td><td>76</td></tr>
+<tr><td>P7</td><td>Control</td><td>3</td><td>8</td><td>4</td><td>1</td><td>471</td><td>6</td><td>119</td><td>271</td><td>81</td></tr>
+<tr><td>P7</td><td>30-min</td><td>4</td><td>8</td><td>4</td><td>1</td><td>472</td><td>4</td><td>137</td><td>253</td><td>82</td></tr>
+<tr><td>P7</td><td>30-min</td><td>5</td><td>7</td><td>3</td><td>2</td><td>421</td><td>6</td><td>106</td><td>253</td><td>62</td></tr>
+<tr><td>P7</td><td>30-min</td><td>6</td><td>7</td><td>4</td><td>0</td><td>191</td><td>5</td><td>49</td><td>79</td><td>63</td></tr>
+<tr><td>P7</td><td>60-min</td><td>7</td><td>7</td><td>4</td><td>1</td><td>387</td><td>33</td><td>106</td><td>215</td><td>66</td></tr>
+<tr><td>P7</td><td>60-min</td><td>8</td><td>8</td><td>4</td><td>0</td><td>497</td><td>16</td><td>150</td><td>267</td><td>80</td></tr>
+<tr><td>P7</td><td>60-min</td><td>9</td><td>8</td><td>3</td><td>0</td><td>405</td><td>2</td><td>134</td><td>196</td><td>75</td></tr>
+<tr><td>P8</td><td>Control</td><td>1</td><td>7</td><td>4</td><td>3</td><td>374</td><td>14</td><td>91</td><td>213</td><td>70</td></tr>
+<tr><td>P8</td><td>Control</td><td>2</td><td>9</td><td>4</td><td>2</td><td>456</td><td>1</td><td>134</td><td>281</td><td>41</td></tr>
+<tr><td>P8</td><td>Control</td><td>3</td><td>6</td><td>3</td><td>2</td><td>395</td><td>9</td><td>44</td><td>194</td><td>62</td></tr>
+<tr><td>P8</td><td>Control</td><td>4</td><td>9</td><td>5</td><td>2</td><td>489</td><td>26</td><td>110</td><td>341</td><td>38</td></tr>
+<tr><td>P8</td><td>Control</td><td>5</td><td>6</td><td>3</td><td>3</td><td>346</td><td>6</td><td>95</td><td>173</td><td>78</td></tr>
+<tr><td>P8</td><td>Control</td><td>6</td><td>4</td><td>2</td><td>3</td><td>279</td><td>0</td><td>70</td><td>157</td><td>52</td></tr>
+<tr><td>P8</td><td>Control</td><td>7</td><td>4</td><td>2</td><td>3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>P8</td><td>Control</td><td>8</td><td>4</td><td>2</td><td>1</td><td>346</td><td>8</td><td>71</td><td>204</td><td>71</td></tr>
+<tr><td>P8</td><td>Control</td><td>9</td><td>4</td><td>2</td><td>3</td><td>351</td><td>10</td><td>95</td><td>217</td><td>39</td></tr>
+<tr><td>P8</td><td>Control</td><td>10</td><td>6</td><td>4</td><td>3</td><td>324</td><td>3</td><td>75</td><td>173</td><td>76</td></tr>
+<tr><td>P8</td><td>30-min</td><td>11</td><td>10</td><td>5</td><td>3</td><td>470</td><td>11</td><td>143</td><td>247</td><td>80</td></tr>
+<tr><td>P8</td><td>30-min</td><td>12</td><td>10</td><td>5</td><td>0</td><td>298</td><td>3</td><td>66</td><td>173</td><td>59</td></tr>
+<tr><td>P8</td><td>30-min</td><td>13</td><td>6</td><td>3</td><td>2</td><td>317</td><td>5</td><td>71</td><td>189</td><td>57</td></tr>
+<tr><td>P8</td><td>60-min</td><td>14</td><td>7</td><td>3</td><td>0</td><td>342</td><td>4</td><td>83</td><td>179</td><td>80</td></tr>
+<tr><td>P8</td><td>60-min</td><td>15</td><td>6</td><td>3</td><td>3</td><td>305</td><td>13</td><td>67</td><td>161</td><td>77</td></tr>
+<tr><td>P8</td><td>60-min</td><td>16</td><td>7</td><td>3</td><td>1</td><td>430</td><td>2</td><td>125</td><td>267</td><td>38</td></tr>
+</tbody>
+</table>
+</section>
+
+</body>
+</html>
