@@ -326,8 +326,8 @@ export default async function ProjectPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd).replace(/</g, '\\u003c') }} />
       <BackLink fallbackHref={backHref} label="Back to Projects" />
 
-      {/* Header */}
-      <header className="mb-10 sm:mb-12">
+      {/* Header. A button that follows sits 32px below it, the same as the gap above "Outcome". */}
+      <header className={demoHref || starLink ? 'mb-8' : 'mb-10 sm:mb-12'}>
         <p className="text-[11px] font-semibold tracking-widest uppercase" style={{ color: 'var(--fg-eyebrow)' }}>
           {[artifactType ?? categoryLabel, date].filter(Boolean).join(' / ')}
         </p>
@@ -354,7 +354,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* Interactive demo: the one thing on the page worth a primary button */}
       {demoHref && (
-        <div className="mb-10">
+        <div className="mb-8">
           <TruckButton href={demoHref}>{demoLabel ?? 'Open the demo'}</TruckButton>
           {demoNote && (
             <p className="mt-2.5 text-xs" style={{ color: 'var(--fg-dim)' }}>
@@ -368,7 +368,7 @@ export default async function ProjectPage({ params }: Props) {
           for the main thing to open. Links that are already an embed stay as embeds below;
           a plain PDF or button link is replaced by the star button. */}
       {star && starLink && (
-        <div className="mb-6 -ml-2">
+        <div className="mb-6 -ml-2 flex">
           <StarButton variant={star.variant} href={starLink.url} external>
             {star.label}
           </StarButton>

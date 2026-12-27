@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import MobileNav from './MobileNav';
+import NewPostDot from './NewPostDot';
 import { NAV_ITEMS, isNavActive } from '@/lib/navItems';
 import { playTick, playSuccess } from '@/lib/sound';
 import { LINKS } from '@/lib/links';
@@ -65,6 +66,7 @@ export default function TopNav({ onContactClick }: Props) {
                     </span>
                     {item.label}
                     {item.external && <span aria-hidden="true" className="text-[0.8em]">↗</span>}
+                    {item.href === LINKS.substack && <NewPostDot />}
                   </Link>
                 </li>
               );

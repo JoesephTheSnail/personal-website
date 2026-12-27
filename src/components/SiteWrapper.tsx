@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { FaArrowLeft, FaHome } from 'react-icons/fa';
 import TopNav from './TopNav';
 import ContactModal from './ContactModal';
+import NewPostBanner from './NewPostBanner';
+import Snow from './Snow';
 
 export default function SiteWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -100,6 +102,8 @@ export default function SiteWrapper({ children }: { children: React.ReactNode })
         {children}
       </main>
       <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+      <Snow />
+      <NewPostBanner />
     </>
   );
 }

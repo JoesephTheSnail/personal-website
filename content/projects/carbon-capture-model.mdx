@@ -12,13 +12,11 @@ demoLabel: "Explore the 3D model"
 demoNote: "Works with touch or a mouse. On a phone, turn it sideways."
 ---
 
-In Grade 9 I drew a unit that bolts onto a diesel truck and catches CO₂ before it leaves the tailpipe. I never checked whether it would actually help. You can also read <a href="https://medium.com/@arnav0/eco-trucks-3c9d5dc10f63" target="_blank" rel="noopener noreferrer">the original Grade 9 version on Medium</a>.
-
-So I went back and worked it out properly.
+In Grade 9 I drew a unit that bolts onto a diesel truck and catches CO₂ before it leaves the tailpipe. I never checked whether it would actually help, so I went back and worked it out properly. You can also read <a href="https://medium.com/@arnav0/eco-trucks-3c9d5dc10f63" target="_blank" rel="noopener noreferrer">the original Grade 9 version on Medium</a>.
 
 ## How it works
 
-The key is a liquid called amine. It grabs CO₂ like a sponge soaks up water, but only when it's cool.
+The key is a liquid called amine, which grabs CO₂ like a sponge soaks up water, but only when it's cool.
 
 1. **Cool it.** Some of the exhaust is piped in and cooled to about 40°C.
 2. **Soak it up.** A spray of amine soaks up the CO₂. The cleaner gas goes on its way.
@@ -27,23 +25,158 @@ The key is a liquid called amine. It grabs CO₂ like a sponge soaks up water, b
 
 The heat comes from the exhaust itself, so there's no separate burner. A small bin of spare amine tops things up as the liquid wears out.
 
+## How it decides when to run
+
+- **First target: long-haul highway cruising.** Other driving comes later.
+- **Bypass first.** Exhaust normally goes straight out. A flap sends some of it through the capture unit only when conditions are right, and falls back to bypass if anything fails.
+- **Steady-state check.** An accelerometer plus exhaust temperature and flow sensors. No link to the truck's computer. Starting rule to test: 5 steady minutes with exhaust above about 230°C. It stops as soon as that breaks.
+
+## Where the heat comes from
+
+The amine needs 90 to 100°C, so whatever heats it has to be hotter still, about 110°C or more.
+
+<table>
+<thead><tr><th>Option</th><th>Hot enough?</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Engine coolant (about 82 to 104°C)</td><td>No</td><td>Preheating only</td></tr>
+<tr><td>Thermal storage (the idea behind Antora's heated carbon blocks)</td><td>Yes, if the storage material melts around 115°C or higher</td><td>Only bridges short dips</td></tr>
+<tr><td>Ramp capture up and down with exhaust heat (about 250 to 350°C at highway load)</td><td>Yes</td><td>Use this. No extra weight</td></tr>
+</tbody>
+</table>
+
+Antora's blocks are stationary and charged with electricity, so they don't go on a truck. The small buffer in my model is the truck-sized version. It holds only a couple of minutes of heat, and holding 15 minutes would take about 100 kg of material. On steady highway driving that isn't worth the weight. One warning: erythritol, a common choice, melts at 118°C but can cool to about 70°C before it freezes and gives the heat back.
+
+Running at 90 to 100°C also costs more heat than the usual 120°C, roughly 40% more in one simulation study.
+
 ## Current limitations
 
-Running the system takes power, and that power costs CO₂ too. So the amount it catches isn't the number that matters. What's left after you subtract that power is.
+Running the system takes power, and that power costs CO₂ too. So the number that matters is what's left after you subtract that power from the amount it catches.
 
 That's why I added a unit that turns leftover exhaust heat back into electricity.
+
+The bigger limit is storage. The two tanks in the model hold about 24 kg of CO₂ at most. A long-haul truck makes that in about 15 minutes.
 
 ## Why it matters
 
 Diesel trucks are some of the hardest vehicles to switch to electric, and they put out CO₂ the whole time they drive.
 
-Catching it at the tailpipe could cut emissions from trucks that will be on the road for a long time yet. But only if the system removes more than it costs to run.
+Catching it at the tailpipe could cut emissions from trucks that will be on the road for a long time yet, but only if the system removes more than it costs to run.
+
+## Does it come out ahead?
+
+Barely, on ordinary diesel. These are estimates for one day of long-haul driving: 457 miles, about 7 hours, 686 kg of CO₂ from the exhaust. Nothing here has been built or tested.
+
+**When it can capture**
+
+<table>
+<thead><tr><th>Exhaust temperature</th><th>Capture rate</th><th>Share of the exhaust CO₂</th></tr></thead>
+<tbody>
+<tr><td>200°C (light load)</td><td>about 16 kg per hour</td><td>16%</td></tr>
+<tr><td>270°C (typical cruise)</td><td>about 28 kg per hour</td><td>29%</td></tr>
+<tr><td>350°C (climbing)</td><td>about 42 kg per hour</td><td>43%</td></tr>
+</tbody>
+</table>
+
+- **Warm-up:** about 30 minutes for the exhaust to get hot, going by one recorded truck trip.
+- **Steady time before capture starts:** 5 minutes (a starting guess to tune in the lab).
+- **Filling the tanks:** about 50 more minutes at cruise.
+- **Minimum useful trip:** about 1.5 hours of highway.
+
+**Net CO₂ avoided per day**
+
+<table>
+<thead><tr><th>Item</th><th>kg CO₂</th></tr></thead>
+<tbody>
+<tr><td>Captured, one tankful</td><td>+24</td></tr>
+<tr><td>Power for compression, pumps and fans</td><td>about −3.5</td></tr>
+<tr><td>Carrying about 300 kg of hardware</td><td>about −2.5</td></tr>
+<tr><td>Building the hardware, spread over 5 years</td><td>about −1.5</td></tr>
+<tr><td>Trucking the CO₂ to storage and putting it underground</td><td>about −2</td></tr>
+<tr><td>Replacement amine</td><td>about −0.1</td></tr>
+<tr><td><strong>Net</strong></td><td><strong>about +14 (roughly 10 to 17), or 2% of the day</strong></td></tr>
+</tbody>
+</table>
+
+That is positive only if the CO₂ is stored for good. If it gets vented or used in drinks, the benefit is gone.
+
+- **The tanks are the bottleneck.** Tanks big enough for a full day (about 200 kg at 29% capture) might net around 150 kg. That is optimistic: it needs a much heavier unit, and one 2025 simulation of a different capture method netted only 5 to 19% once its power draw was counted.
+- **Weight can cancel it.** Published full-size systems weigh about 2,300 to 2,900 kg. At that weight, the extra fuel alone would cost about 19 to 24 kg of CO₂ a day, most of what these small tanks hold.
+
+**Diesel, biodiesel and the seasons**
+
+Biodiesel puts about the same CO₂ out the pipe, so capture and heat behave much the same. What changes is how much of that CO₂ came from plants. Minnesota, for example, requires 20% biodiesel in summer (B20) and 5% in winter (B5).
+
+## Carbon credits
+
+Only the plant-based share can count as removal, and every emission from running the system comes off that share.
+
+<table>
+<thead><tr><th>Fuel</th><th>Plant-based share of the CO₂</th><th>Removal per day after emissions</th></tr></thead>
+<tbody>
+<tr><td>B5 (winter)</td><td>about 4%</td><td>about −9 kg</td></tr>
+<tr><td>B20 (summer)</td><td>about 18%</td><td>about −5 kg</td></tr>
+<tr><td>B100 (pure biodiesel)</td><td>about 95%</td><td>about +13 kg</td></tr>
+</tbody>
+</table>
+
+So on normal blends there is **no removal to sell**. Even on pure biodiesel it is about 2.5 tonnes a year per truck.
+
+- **"Over $300 a tonne":** only partly true. One tracker's average for this kind of credit (BECCS) is about $220. A 2026 report puts the 2025 contract average at $364. Both are for large power and industrial plants.
+- **Eligibility is doubtful.** The protocol I used is written for fixed plants, not truck exhaust, and it rules out food crops as feedstock. Plant oil and used cooking oil are reviewed case by case.
+- **Measuring it:** weigh each tank when it is emptied, check CO₂ purity, radiocarbon-test samples for the plant-based share, keep flap and location logs, track the CO₂ all the way to storage, and have an outside verifier check it.
+
+Lifecycle accounting follows <a href="https://registry.isometric.com/protocol/biogenic-capture-and-storage/1.6" target="_blank" rel="noopener noreferrer">Isometric's biogenic capture protocol</a>: net removal = CO₂ stored, minus what would have been stored anyway (nothing here), minus all lifecycle emissions.
+
+## Who would try it
+
+- **Is long-haul enough?** Yes, to start. In the US it is about 7% of medium and heavy trucks but 39% of their CO₂, around 160 million tonnes a year.
+- **First customers:** fleets that run repeat highway routes between their own terminals, where tanks can be emptied.
+- **Possible pilot fleets:** Schneider, Werner and Knight-Swift have public CO₂ targets. I haven't contacted any of them.
+
+## How I'd test it
+
+1. **Lab engine under a steady highway load.** Measure CO₂ in and out, CO₂ actually stored, exhaust heat, extra fuel, back pressure and amine lost. It passes only if the net is positive.
+2. **Trucking data on time spent cruising.** US rules assume sleeper-cab trucks cover 86% of miles at 65 mph, 9% at 55 mph and 5% in stop-and-go. But one California study found out-of-state line-haul exhaust was below 250°C for 47% of engine-on time, idling included.
+
+<details>
+<summary>Assumptions and sources</summary>
+
+**My assumptions** (not measured)
+
+- Truck: 457 miles a day at 6.8 mpg, 65 mph at cruise, about 800 kg of exhaust an hour.
+- Heat: exhaust cooled from the temperature shown to 110°C, 5 GJ of heat per tonne of CO₂.
+- Tanks: 36 L in total (outside size, so the real figure is a little lower), filled to 68% by weight.
+- Power: 135 kWh per tonne of CO₂, made by the engine and alternator at about 25% overall efficiency.
+- Hardware: 300 kg (range 200 to 400), 2 to 8 kg CO₂ per kg to build, 5-year life.
+- Transport: 500 km to a storage site. Amine loss 0.3 to 2.4 kg per tonne of CO₂.
+- Credits: B100 carbon is about 95% plant-based, because the methanol used to make it is usually fossil. The yearly figure assumes 186 driving days.
+- Not counted: back pressure, extra cooling drag, growing and refining the biodiesel crop. All three make the result worse.
+
+**Sources**
+
+- Fuel CO₂: <a href="https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf">EPA emission factors</a>
+- Daily miles and long-haul emissions: <a href="https://rosap.ntl.bts.gov/view/dot/79304">US DOE action report</a>
+- Weight and fuel use (0.5 to 0.6% per 1,000 lb): <a href="https://nacfe.org/wp-content/uploads/2018/07/run-on-less-full-report.pdf">NACFE</a>
+- Drive cycle weighting: <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1037/subpart-F/section-1037.510">40 CFR 1037.510</a>
+- Exhaust temperatures: <a href="https://theicct.org/sites/default/files/publications/NOx_Emissions_In_Use_HDV_US_20191125.pdf">ICCT</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6698901/">California truck study</a>
+- Coolant temperature: <a href="https://mart.cummins.com/imagelibrary/data/assetfiles/0032808.pdf">Cummins X15</a> and <a href="https://mart.cummins.com/imagelibrary/data/assetfiles/0032935.pdf">ISX15</a> guides
+- Low-temperature heat cost: <a href="https://research.chalmers.se/publication/187832/file/187832_Fulltext.pdf">Chalmers study</a>
+- Storage materials: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5506912/">erythritol and salt hydrate tests</a>, <a href="https://antora.com/technology">Antora</a>
+- Tank fill limit: <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-G/section-173.304a">49 CFR 173.304a</a>
+- Compression power: <a href="https://doi.org/10.1016/j.nxsust.2026.100553">MEA lifecycle study</a>. Amine loss: <a href="https://publications.ieaghg.org/technicalreports/2022-03%20Prime%20Solvent%20candidates%20for%20next%20generation%20of%20PCC%20plants.pdf">IEAGHG</a>
+- On-truck results: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4280720">Aramco prototype, up to 42% capture at half load</a>, <a href="https://www.vinnova.se/globalassets/mikrosajter/ffi/dokument/slutrapporter-ffi/slutrapporter-2026/2024-04032eng.pdf">2025 Scania feasibility study</a>, <a href="https://downloads.regulations.gov/DOT-OST-2022-0016-0049/attachment_1.pdf">Remora filing</a>
+- Biodiesel fossil carbon: <a href="https://www.tandfonline.com/doi/full/10.1080/17583004.2022.2046173">study of biofuel CO₂</a>. Blends: <a href="https://www.mda.state.mn.us/environment-sustainability/minnesota-biodiesel">Minnesota Department of Agriculture</a>
+- Credit prices: <a href="https://www.cdr.fyi/">CDR.fyi</a>, <a href="https://www.stateofcdr.org/asset/SoCDR-Ed3_Chapter-4_Final.pdf">State of Carbon Dioxide Removal, chapter 4</a>
+- Feedstock rules: <a href="https://registry.isometric.com/module/biomass-feedstock-accounting/1.4">Isometric biomass module</a>
+- Fleet targets: <a href="https://www.truckinginfo.com/articles/hdts-top-green-fleets-lead-the-trucking-industry-in-sustainability">Heavy Duty Trucking, 2024</a>
+
+</details>
 
 ---
 
 **Outcome:** Turned a Grade 9 idea into a worked-out system for capturing CO₂ from truck exhaust, plus a 3D model that shows how each part works.
 
 **What I took from it:**
-- Captured isn't the same as saved. What's left after the system's own energy use is the number that counts, and it's a lot smaller.
+- Captured isn't the same as saved, because the number that counts is what's left after the system's own energy use, and it's a lot smaller.
 - Going back to an old idea means finding out what you got wrong. Most of my fixes were to assumptions, not the drawing.
-- If you can't explain something, build it. The 3D model showed me parts of my layout that didn't fit together.
+- Building it helped where explaining couldn't, since the 3D model showed me parts of my layout that didn't fit together.

@@ -8,6 +8,7 @@ import { getAllBooks } from '@/lib/books';
 import { LINKS } from '@/lib/links';
 import { FaLinkedin } from 'react-icons/fa';
 import { eyebrow } from '@/components/typeClasses';
+import SnowPile from '@/components/SnowPile';
 
 // The three projects I'm proudest of. Deliberately given identical treatment —
 // same image size, same type, same position on the baseline — so none reads as
@@ -160,7 +161,9 @@ export default function HomePage() {
 
       {/* ── Proudest work ──────────────────────────────── */}
       <section className="mt-6 mb-20" aria-labelledby="proudest-heading">
-        <div className="flex items-baseline justify-between pt-4 mb-7 border-t-2" style={{ borderColor: 'var(--fg)' }}>
+        <div className="relative flex items-baseline justify-between pt-4 mb-7 border-t-2" style={{ borderColor: 'var(--fg)' }}>
+          {/* Winter only: snow settles on this rule, and the mouse can shovel it up and throw it. */}
+          <SnowPile />
           <h2 id="proudest-heading" className={eyebrow} style={{ color: 'var(--fg)' }}>
             Three projects I&apos;m proudest of
           </h2>
