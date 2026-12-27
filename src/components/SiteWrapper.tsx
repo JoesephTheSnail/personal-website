@@ -102,7 +102,7 @@ export default function SiteWrapper({ children }: { children: React.ReactNode })
         {children}
       </main>
       <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
-      <Snow />
+      {pathname === '/' && <Snow />}
       <NewPostBanner />
     </>
   );
